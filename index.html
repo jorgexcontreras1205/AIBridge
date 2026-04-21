@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Bridge — Infinite Freedom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette — warm editorial */
+  --parchment: #faf7f2;
+  --parchment-deep: #f3efe6;
+  --cream: #fefcf9;
+  --ink: #1a1614;
+  --ink-soft: #3d342e;
+  --muted: #7a6f64;
+  --muted-soft: #a89d90;
+  --mist: #e8e2d6;
+  --mist-deep: #d4cbbb;
+
+  /* Ember — primary accent */
+  --ember: #c45a2a;
+  --ember-deep: #a84818;
+  --ember-light: #fbe8d8;
+  --ember-wash: #fdf3ea;
+
+  /* Midnight — secondary accent */
+  --midnight: #1e3a5f;
+  --midnight-deep: #112845;
+  --midnight-light: #e6edf4;
+
+  /* Semantic */
+  --sage: #5a7a4f;
+  --sage-light: #e8f0e4;
+  --clay: #8b5a2b;
+  --clay-light: #f5e8d6;
+  --ruby: #a03d2e;
+  --ruby-light: #f6e0db;
+
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 3px rgba(26,22,20,0.04), 0 4px 12px rgba(26,22,20,0.04);
+  --shadow-lift: 0 4px 20px rgba(26,22,20,0.08), 0 12px 40px rgba(26,22,20,0.06);
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern", "liga", "ss01";
+}
+
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ═══ HEADER ═══ */
+.header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 500;
+  letter-spacing: -0.015em;
+  display: flex; align-items: baseline; gap: 0;
+}
+.logo .ai-word { color: var(--ember); }
+.logo em { font-style: italic; font-weight: 400; }
+.logo-by {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10.5px; font-weight: 400;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+  margin-left: 10px;
+  text-transform: uppercase;
+}
+.header-meta {
+  font-size: 10.5px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  font-weight: 500;
+}
+.header-meta .dot {
+  display: inline-block; width: 5px; height: 5px;
+  background: var(--ember); border-radius: 50%;
+  margin-right: 8px; vertical-align: middle;
+}
+
+/* ═══ PROGRESS BAR (intake) ═══ */
+.progress-wrap {
+  background: var(--cream);
+  border-bottom: 1px solid var(--mist);
+  padding: 12px 28px;
+  display: none; align-items: center; gap: 18px;
+}
+.progress-wrap.visible { display: flex; }
+.section-label {
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--ember); white-space: nowrap;
+}
+.progress-bar-outer {
+  flex: 1; height: 3px;
+  background: var(--mist); overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%; background: var(--ember);
+  transition: width 0.5s ease;
+}
+.progress-label {
+  font-size: 11px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══ SCREENS ═══ */
+.screen { display: none; flex: 1; }
+.screen.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ═══ WELCOME ═══ */
+#screen-welcome { background: var(--parchment); }
+.welcome {
+  max-width: 720px; margin: 0 auto;
+  padding: 80px 28px 60px;
+  text-align: center;
+}
+.welcome-eyebrow {
+  font-size: 10.5px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ember);
+  font-weight: 700; margin-bottom: 24px;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.welcome-eyebrow::before, .welcome-eyebrow::after {
+  content: ''; display: block;
+  width: 28px; height: 1px; background: var(--ember);
+}
+.welcome h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  font-weight: 400; line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.welcome h1 em {
+  font-style: italic; color: var(--ember);
+  font-weight: 500;
+}
+.welcome .lede {
+  font-size: 17px; color: var(--ink-soft);
+  line-height: 1.6; max-width: 540px;
+  margin: 0 auto 14px;
+}
+.welcome .lede-sub {
+  font-size: 14px; color: var(--muted);
+  max-width: 480px; margin: 0 auto 44px;
+}
+.welcome-features {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--mist);
+  max-width: 680px; margin: 0 auto 48px;
+  border: 1px solid var(--mist);
+}
+.welcome-feat {
+  background: var(--cream);
+  padding: 22px 14px;
+  text-align: center;
+}
+.welcome-feat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; color: var(--ember);
+  font-weight: 500; line-height: 1;
+  margin-bottom: 6px;
+}
+.welcome-feat-label {
+  font-size: 10.5px; color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 500;
+}
+.welcome-cta-note {
+  font-size: 12.5px; color: var(--muted);
+  margin-top: 18px; font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+}
+
+/* ═══ BUTTONS ═══ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 10px; padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: none; cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--ember); color: #fff;
+}
+.btn-primary:hover { background: var(--ember-deep); }
+.btn-primary:disabled {
+  background: var(--mist-deep); color: var(--muted-soft);
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent; color: var(--ink-soft);
+  border: 1px solid var(--mist-deep);
+}
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+.btn-ink {
+  background: var(--ink); color: var(--cream);
+}
+.btn-ink:hover { background: var(--midnight-deep); }
+
+/* ═══ INTAKE SCREEN ═══ */
+#screen-intake { background: var(--parchment); }
+.intake-wrap {
+  max-width: 640px; margin: 0 auto;
+  padding: 48px 28px 80px;
+}
+.question-card {
+  background: var(--cream);
+  padding: 40px 42px;
+  border: 1px solid var(--mist);
+  box-shadow: var(--shadow-card);
+}
+.q-section-label {
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--ember); margin-bottom: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.q-section-label::before {
+  content: ''; width: 18px; height: 1px; background: var(--ember);
+}
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 500;
+  line-height: 1.22; color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.q-sub {
+  font-size: 13.5px; color: var(--muted);
+  margin-bottom: 26px; line-height: 1.55;
+}
+
+/* Options */
+.options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.option {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; padding: 14px 18px;
+  background: var(--parchment);
+  border: 1px solid var(--mist);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14.5px; color: var(--ink-soft);
+  text-align: left; cursor: pointer;
+  transition: all var(--transition);
+}
+.option:hover {
+  border-color: var(--ember);
+  background: var(--ember-wash);
+  color: var(--ink);
+}
+.option.selected {
+  background: var(--ember-wash);
+  border-color: var(--ember);
+  color: var(--ink);
+  font-weight: 500;
+}
+.opt-dot {
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--mist-deep);
+  border-radius: 50%; flex-shrink: 0;
+  transition: all var(--transition);
+  position: relative;
+}
+.option.selected .opt-dot {
+  border-color: var(--ember);
+  background: var(--ember);
+}
+.option.selected .opt-dot::after {
+  content: ''; position: absolute;
+  inset: 3px; background: var(--cream);
+  border-radius: 50%;
+}
+/* multi */
+.option.multi .opt-dot { border-radius: 2px; }
+.option.multi.selected .opt-dot::after {
+  inset: 0; background: transparent;
+  border-radius: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 7.5L6 10.5L11 4' stroke='%23fefcf9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: contain;
+}
+
+/* Name input */
+.name-input-wrap { margin-bottom: 28px; }
+.name-input {
+  width: 100%; padding: 16px 20px;
+  border: 1px solid var(--mist);
+  background: var(--parchment);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--ink);
+  outline: none; transition: border-color var(--transition);
+}
+.name-input:focus { border-color: var(--ember); }
+.name-input::placeholder {
+  color: var(--muted-soft);
+  font-style: italic;
+}
+
+/* Feedback bubble */
+.feedback {
+  padding: 14px 18px;
+  background: var(--midnight-light);
+  border-left: 3px solid var(--midnight);
+  margin-bottom: 22px;
+  font-size: 13.5px; color: var(--midnight-deep);
+  line-height: 1.55;
+  font-style: italic;
+  display: none;
+}
+.feedback.show { display: block; animation: fadeIn 0.3s ease; }
+
+/* Nav */
+.q-nav {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 28px;
+}
+.q-nav .btn-back {
+  background: transparent; border: none;
+  color: var(--muted); cursor: pointer;
+  font-size: 12px; letter-spacing: 0.08em;
+  text-transform: uppercase; font-weight: 500;
+  padding: 10px 0;
+}
+.q-nav .btn-back:hover { color: var(--ink); }
+.q-nav .spacer { flex: 1; }
+
+/* ═══ ROADMAP / RESULTS ═══ */
+#screen-roadmap { background: var(--parchment); }
+.roadmap-wrap {
+  max-width: 860px; margin: 0 auto;
+  padding: 56px 28px 48px;
+}
+.roadmap-header {
+  text-align: center; margin-bottom: 48px;
+}
+.stage-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px;
+  background: var(--ember);
+  color: #fff;
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 700;
+  margin-bottom: 22px;
+}
+.stage-badge::before {
+  content: ''; width: 6px; height: 6px;
+  background: #fff; border-radius: 50%;
+}
+.roadmap-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 400; line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink); margin-bottom: 14px;
+}
+.roadmap-header h1 em {
+  font-style: italic; color: var(--ember);
+}
+.roadmap-header p {
+  font-size: 15.5px; color: var(--ink-soft);
+  max-width: 560px; margin: 0 auto;
+  line-height: 1.6;
+}
+
+.priority-box {
+  background: var(--ink); color: var(--cream);
+  padding: 36px 40px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.priority-box::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 100%; height: 3px;
+  background: var(--ember);
+}
+.priority-label {
+  font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--ember); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.priority-label::before {
+  content: ''; width: 22px; height: 1px; background: var(--ember);
+}
+.priority-box h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px; font-weight: 400;
+  line-height: 1.2; letter-spacing: -0.015em;
+  margin-bottom: 14px;
+}
+.priority-box p {
+  font-size: 15px; color: rgba(254,252,249,0.78);
+  line-height: 1.65; margin-bottom: 20px;
+}
+.priority-box .stage-note {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  font-size: 12.5px; color: rgba(254,252,249,0.5);
+  letter-spacing: 0.02em;
+}
+
+.roadmap-section {
+  background: var(--cream);
+  border: 1px solid var(--mist);
+  padding: 32px 36px;
+  margin-bottom: 20px;
+}
+.rs-label {
+  font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--ember); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.rs-label strong { color: var(--ember); font-weight: 700; }
+.rs-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--mist);
+}
+.rs-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 400;
+  color: var(--ink); margin-bottom: 14px;
+  line-height: 1.25;
+}
+.rs-body {
+  font-size: 14.5px; color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* Timeline tabs */
+.timeline-tabs {
+  display: flex; border-bottom: 1px solid var(--mist);
+  margin-bottom: 28px;
+}
+.tl-tab {
+  flex: 1; padding: 14px 10px;
+  background: none; border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer; text-align: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted);
+  transition: all var(--transition);
+}
+.tl-tab:hover { color: var(--ink); }
+.tl-tab.active {
+  color: var(--ember);
+  border-bottom-color: var(--ember);
+  font-weight: 600;
+}
+.tl-tab .tl-tab-sub {
+  display: block; font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 3px; opacity: 0.7; font-weight: 400;
+}
+.tl-pane { display: none; }
+.tl-pane.active { display: block; animation: fadeIn 0.25s; }
+.tl-horizon {
+  font-size: 10.5px; letter-spacing: 0.18em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--ember); margin-bottom: 14px;
+}
+.tl-theme {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500;
+  color: var(--ink); margin-bottom: 8px;
+  line-height: 1.3;
+}
+.tl-tagline {
+  font-size: 14px; color: var(--ink-soft);
+  margin-bottom: 20px; line-height: 1.6;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16.5px;
+}
+.tl-milestones { display: flex; flex-direction: column; gap: 14px; }
+.tl-milestone {
+  display: flex; gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--mist);
+}
+.tl-milestone-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--ember);
+  font-weight: 500; line-height: 1;
+  flex-shrink: 0; width: 28px;
+}
+.tl-m-title {
+  font-weight: 600; color: var(--ink);
+  font-size: 14.5px; margin-bottom: 4px;
+}
+.tl-m-desc {
+  font-size: 13.5px; color: var(--muted);
+  line-height: 1.6;
+}
+
+.roadmap-closing {
+  text-align: center; padding: 44px 28px 12px;
+}
+.roadmap-closing p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-style: italic;
+  color: var(--ink-soft); line-height: 1.55;
+  max-width: 560px; margin: 0 auto 32px;
+}
+.roadmap-cta {
+  display: flex; justify-content: center; gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ═══ DASHBOARD ═══ */
+#screen-dashboard { background: var(--parchment); }
+.dash-wrap { max-width: 1180px; margin: 0 auto; padding: 32px 28px 60px; }
+
+/* Top welcome strip */
+.dash-welcome {
+  background: var(--ink); color: var(--cream);
+  padding: 28px 36px;
+  margin-bottom: 20px;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 28px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.dash-welcome::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 100%; height: 3px;
+  background: var(--ember);
+}
+.dash-welcome-left .dw-eyebrow {
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--ember); margin-bottom: 10px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.dash-welcome-left .dw-eyebrow::before {
+  content: ''; width: 16px; height: 1px; background: var(--ember);
+}
+.dash-welcome-left h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 400;
+  line-height: 1.15; margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.dash-welcome-left h1 em { font-style: italic; color: var(--ember); }
+.dash-welcome-left .dw-next {
+  font-size: 13.5px; color: rgba(254,252,249,0.6);
+  line-height: 1.5;
+}
+.dash-welcome-left .dw-next strong {
+  color: var(--cream); font-weight: 600;
+}
+.dash-stage-chip {
+  padding: 10px 20px;
+  background: var(--ember);
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 700;
+  color: #fff; white-space: nowrap;
+}
+
+/* Daily insight */
+.daily-insight {
+  background: var(--cream);
+  border: 1px solid var(--mist);
+  padding: 22px 28px;
+  margin-bottom: 28px;
+  display: flex; align-items: flex-start; gap: 18px;
+}
+.di-icon {
+  flex-shrink: 0; width: 38px; height: 38px;
+  background: var(--ember-light);
+  color: var(--ember);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600;
+  font-style: italic;
+}
+.di-content { flex: 1; }
+.di-label {
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--muted); margin-bottom: 6px;
+}
+.di-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17.5px; font-style: italic;
+  color: var(--ink); line-height: 1.45;
+  font-weight: 400;
+}
+
+/* Beacon row — learning tracks */
+.section-head {
+  display: flex; align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px; padding: 0 2px;
+}
+.section-head-title {
+  font-size: 10.5px; letter-spacing: 0.18em;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--ink); display: flex; align-items: center; gap: 10px;
+}
+.section-head-title strong { color: var(--ember); }
+.section-head-title::after {
+  content: ''; width: 42px; height: 1px;
+  background: var(--mist-deep);
+}
+.section-head-note {
+  font-size: 12px; color: var(--muted);
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+}
+
+.beacons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px; margin-bottom: 36px;
+}
+.beacon {
+  background: var(--cream);
+  border: 1px solid var(--mist);
+  padding: 18px 16px 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+.beacon::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 100%; height: 2px;
+  background: var(--beacon-color, var(--ember));
+  opacity: 0.5; transition: opacity var(--transition);
+}
+.beacon:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--beacon-color, var(--ember));
+}
+.beacon:hover::after { opacity: 1; }
+.beacon-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 500;
+  color: var(--beacon-color, var(--ember));
+  line-height: 1;
+}
+.beacon-title {
+  font-size: 13px; font-weight: 600;
+  color: var(--ink); line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.beacon-progress-wrap {
+  height: 2px; background: var(--mist);
+  overflow: hidden; margin-top: auto;
+}
+.beacon-progress-bar {
+  height: 2px; background: var(--beacon-color, var(--ember));
+  width: 0%; transition: width 0.6s ease;
+}
+.beacon-pct {
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 0.1em; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.beacon.current {
+  background: var(--ember-wash);
+  border-color: var(--ember);
+}
+
+/* Tabs */
+.panel-tabs {
+  display: flex; gap: 0;
+  border-bottom: 1.5px solid var(--mist-deep);
+  margin-bottom: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.panel-tabs::-webkit-scrollbar { display: none; }
+.ptab {
+  padding: 14px 22px 16px;
+  background: none; border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.ptab:hover { color: var(--ink); }
+.ptab.active { color: var(--ember); }
+.ptab.active::after {
+  content: ''; position: absolute;
+  bottom: -1.5px; left: 0; right: 0;
+  height: 2px; background: var(--ember);
+}
+.ptab-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-weight: 500;
+  font-style: italic; margin-right: 6px;
+  opacity: 0.7;
+}
+
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* Panel hero */
+.panel-hero {
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  background: var(--cream);
+  border: 1px solid var(--mist);
+  border-left: 3px solid var(--ember);
+}
+.panel-hero-label {
+  font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--ember); margin-bottom: 10px;
+}
+.panel-hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 400;
+  line-height: 1.2; margin-bottom: 10px;
+  letter-spacing: -0.015em; color: var(--ink);
+}
+.panel-hero h2 em { font-style: italic; color: var(--ember); }
+.panel-hero p {
+  font-size: 14.5px; color: var(--ink-soft);
+  line-height: 1.65; max-width: 680px;
+}
+
+/* Module accordion (from Puente hti pattern) */
+.modules { display: flex; flex-direction: column; gap: 10px; }
+.mod {
+  background: var(--cream);
+  border: 1px solid var(--mist);
+  transition: border-color var(--transition);
+  overflow: hidden;
+}
+.mod.is-open { border-color: var(--ember); box-shadow: var(--shadow-card); }
+.mod:hover { border-color: var(--mist-deep); }
+.mod.is-open:hover { border-color: var(--ember); }
+.mod-head {
+  padding: 18px 24px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 18px;
+}
+.mod-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 500;
+  font-style: italic;
+  color: var(--ember);
+  line-height: 1; flex-shrink: 0;
+  min-width: 34px;
+}
+.mod-title-wrap { flex: 1; }
+.mod-title {
+  font-size: 15.5px; font-weight: 600;
+  color: var(--ink); letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.mod-meta {
+  font-size: 11.5px; color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+.mod-meta .mod-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--parchment-deep);
+  border: 1px solid var(--mist);
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--muted); margin-right: 6px;
+}
+.mod-status {
+  flex-shrink: 0; font-size: 10.5px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600; color: var(--muted);
+}
+.mod-status.done { color: var(--sage); }
+.mod-status.done::before {
+  content: '✓ '; margin-right: 2px;
+}
+.mod-chevron {
+  flex-shrink: 0; color: var(--muted);
+  font-size: 12px; transition: transform var(--transition);
+  margin-left: 10px;
+}
+.mod.is-open .mod-chevron { transform: rotate(180deg); color: var(--ember); }
+
+.mod-body {
+  display: none;
+  padding: 4px 24px 28px;
+  border-top: 1px solid var(--mist);
+  background: var(--parchment);
+}
+.mod.is-open .mod-body { display: block; animation: fadeIn 0.25s; }
+
+.mod-section { margin-top: 22px; }
+.mod-section-label {
+  font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--ember); margin-bottom: 8px;
+}
+.mod-goal {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; font-style: italic;
+  color: var(--ink); line-height: 1.45;
+  padding: 12px 18px;
+  background: var(--cream);
+  border-left: 2px solid var(--ember);
+}
+.mod-body p, .mod-body li {
+  font-size: 14.5px; color: var(--ink-soft);
+  line-height: 1.7;
+}
+.mod-body p + p { margin-top: 12px; }
+.mod-body ul { margin-left: 1.1em; margin-top: 8px; }
+.mod-body li { margin-bottom: 6px; }
+.mod-body strong { color: var(--ink); font-weight: 600; }
+
+.example-compare {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 10px;
+}
+.example-compare .ex {
+  padding: 16px 18px;
+  border: 1px solid var(--mist);
+  background: var(--cream);
+}
+.example-compare .ex-label {
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; font-weight: 700;
+  margin-bottom: 10px;
+}
+.example-compare .ex-weak .ex-label { color: var(--ruby); }
+.example-compare .ex-weak { border-left: 2px solid var(--ruby); }
+.example-compare .ex-strong .ex-label { color: var(--sage); }
+.example-compare .ex-strong { border-left: 2px solid var(--sage); }
+.example-compare .ex-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.prompt-template {
+  margin-top: 12px;
+  padding: 18px 22px;
+  background: var(--ink);
+  color: var(--cream);
+  position: relative;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prompt-template::before {
+  content: 'Template'; position: absolute;
+  top: -9px; left: 18px;
+  background: var(--ember); color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; font-weight: 700;
+  padding: 3px 10px;
+}
+.prompt-template .fill {
+  color: var(--ember); font-weight: 500;
+}
+.copy-btn {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  padding: 6px 10px; cursor: pointer;
+  transition: all var(--transition);
+}
+.copy-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.22); }
+.copy-btn.copied { background: var(--sage); border-color: var(--sage); }
+
+.takeaway {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--midnight-light);
+  border-left: 3px solid var(--midnight);
+}
+.takeaway-label {
+  font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--midnight); margin-bottom: 6px;
+}
+.takeaway-text {
+  font-size: 14px; color: var(--midnight-deep);
+  line-height: 1.6; font-weight: 500;
+}
+
+.mod-footer {
+  margin-top: 26px;
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mist);
+}
+.mark-complete-btn {
+  background: var(--ink); color: var(--cream);
+  border: none; padding: 10px 22px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  cursor: pointer; transition: background var(--transition);
+}
+.mark-complete-btn:hover { background: var(--ember); }
+.mark-complete-btn.done {
+  background: var(--sage); cursor: default;
+}
+.mark-complete-btn.done::before { content: '✓ '; }
+
+/* Tool cards in Tools panel */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px; margin-top: 4px;
+}
+.tool-card {
+  background: var(--cream);
+  border: 1px solid var(--mist);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: all var(--transition);
+}
+.tool-card:hover { border-color: var(--ember); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.tool-stripe { height: 3px; width: 100%; }
+.tool-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tool-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.tool-name { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.tool-maker { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.tool-badge {
+  font-size: 9.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 700;
+  padding: 3px 9px; border: 1px solid;
+}
+.tool-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; flex: 1; }
+.tool-use {
+  font-size: 12px; color: var(--ink);
+  background: var(--parchment-deep);
+  padding: 10px 14px;
+  border-left: 2px solid var(--ember);
+  line-height: 1.55;
+}
+.tool-use strong { color: var(--ember); font-weight: 700; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.tool-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--ember); text-decoration: none;
+  margin-top: 4px; width: fit-content;
+}
+.tool-link:hover { text-decoration: underline; }
+
+/* Footer */
+.footer {
+  background: var(--ink); color: rgba(254,252,249,0.4);
+  padding: 30px 28px; text-align: center;
+  margin-top: auto;
+  border-top: 2px solid var(--ember);
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500;
+  color: var(--cream); margin-bottom: 6px;
+}
+.footer-logo em { font-style: italic; color: var(--ember); }
+.footer p {
+  font-size: 11px; letter-spacing: 0.08em;
+  max-width: 520px; margin: 0 auto 4px;
+}
+.footer .reset-link {
+  background: none; border: none;
+  color: rgba(254,252,249,0.35);
+  font-size: 10.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; cursor: pointer;
+  margin-top: 12px; font-family: 'DM Sans', sans-serif;
+}
+.footer .reset-link:hover { color: var(--ember); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: var(--cream);
+  padding: 12px 24px;
+  font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.04em;
+  z-index: 1000; opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 3px solid var(--ember);
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .beacons { grid-template-columns: repeat(3, 1fr); }
+  .example-compare { grid-template-columns: 1fr; }
+  .welcome-features { grid-template-columns: repeat(2, 1fr); }
+  .dash-welcome { grid-template-columns: 1fr; gap: 14px; }
+  .dash-welcome-left h1 { font-size: 24px; }
+  .dash-stage-chip { justify-self: start; }
+}
+@media (max-width: 600px) {
+  .header { padding: 12px 18px; }
+  .logo { font-size: 17px; }
+  .header-meta { display: none; }
+  .welcome { padding: 52px 22px 44px; }
+  .intake-wrap { padding: 32px 18px 60px; }
+  .question-card { padding: 28px 24px; }
+  .q-text { font-size: 22px; }
+  .roadmap-wrap { padding: 36px 18px 40px; }
+  .roadmap-section, .priority-box { padding: 24px 22px; }
+  .priority-box h2 { font-size: 24px; }
+  .dash-wrap { padding: 22px 18px 48px; }
+  .dash-welcome { padding: 22px 22px; }
+  .panel-hero { padding: 22px 22px; }
+  .panel-hero h2 { font-size: 24px; }
+  .mod-head { padding: 16px 18px; gap: 14px; }
+  .mod-num { font-size: 20px; min-width: 26px; }
+  .mod-title { font-size: 14.5px; }
+  .mod-body { padding: 4px 18px 22px; }
+  .tool-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 450px) {
+  .beacons { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media print {
+  .header, .progress-wrap, .footer, .roadmap-cta { display: none !important; }
+  body { background: #fff; }
+  .priority-box, .roadmap-section { break-inside: avoid; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="ai-word">AI</span>&nbsp;Bridge<span class="logo-by">by Infinite Freedom</span>
+    </div>
+    <div class="header-meta" id="header-meta">
+      <span class="dot"></span>Practical AI for Busy Professionals
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="section-label" id="progress-section">Getting started</div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar"></div></div>
+    <div class="progress-label" id="progress-label">0 of 8</div>
+  </div>
+
+  <!-- WELCOME -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome">
+      <div class="welcome-eyebrow">The Bridge Series · by Infinite Freedom</div>
+      <h1>AI is a tool.<br>Let's make you <em>useful</em> with it.</h1>
+      <p class="lede">A short, focused intake builds you a personal roadmap for using AI at work — without the jargon, the hype, or the overwhelm.</p>
+      <p class="lede-sub">Built for professionals who don't have time to watch tutorials. Takes about four minutes.</p>
+
+      <div class="welcome-features">
+        <div class="welcome-feat"><div class="welcome-feat-num">8</div><div class="welcome-feat-label">Intake Questions</div></div>
+        <div class="welcome-feat"><div class="welcome-feat-num">6</div><div class="welcome-feat-label">Skill Tracks</div></div>
+        <div class="welcome-feat"><div class="welcome-feat-num">24</div><div class="welcome-feat-label">Lessons</div></div>
+        <div class="welcome-feat"><div class="welcome-feat-num">∞</div><div class="welcome-feat-label">Return Visits</div></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startIntake()">Begin your intake →</button>
+      <div class="welcome-cta-note">Private and honest — nothing you enter leaves this browser.</div>
+    </div>
+  </div>
+
+  <!-- INTAKE -->
+  <div class="screen" id="screen-intake">
+    <div class="intake-wrap">
+      <div class="question-card" id="question-card"><!-- rendered dynamically --></div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="screen" id="screen-roadmap">
+    <div class="roadmap-wrap" id="roadmap-content"><!-- rendered dynamically --></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="screen" id="screen-dashboard">
+    <div class="dash-wrap" id="dashboard-content"><!-- rendered dynamically --></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo"><em>AI</em> Bridge</div>
+    <p>Part of The Bridge Series by Infinite Freedom.</p>
+    <p>Your intake and progress stay on this device. No accounts, no tracking.</p>
+    <button class="reset-link" onclick="confirmReset()">Reset my progress</button>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// STORAGE LAYER
+// ═══════════════════════════════════════════════════════════════════
+const STORE = {
+  get: (k) => { try { const v = localStorage.getItem('aibridge_' + k); return v ? JSON.parse(v) : null; } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem('aibridge_' + k, JSON.stringify(v)); } catch(e){} },
+  remove: (k) => { try { localStorage.removeItem('aibridge_' + k); } catch(e){} },
+  clearAll: () => {
+    try {
+      Object.keys(localStorage).forEach(k => { if (k.startsWith('aibridge_')) localStorage.removeItem(k); });
+    } catch(e){}
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// INTAKE QUESTIONS
+// ═══════════════════════════════════════════════════════════════════
+const QUESTIONS = [
+  {
+    id: 'q_name', section: 'Let\'s get started', type: 'name',
+    text: 'What should we call you?',
+    sub: 'First name works. This personalises your roadmap.'
+  },
+  {
+    id: 'q_role', section: 'Your context', type: 'single',
+    text: (a) => `Nice to meet you${a.q_name ? ', ' + a.q_name : ''}. What\'s your role look like day to day?`,
+    sub: 'This shapes which examples and workflows we show you.',
+    options: [
+      { label: 'Leadership / executive — decisions, meetings, strategy', value: 'leader' },
+      { label: 'Manager — leading a team, projects, reviews', value: 'manager' },
+      { label: 'Individual contributor — deep work, deliverables', value: 'ic' },
+      { label: 'Founder / entrepreneur — wearing every hat', value: 'founder' },
+      { label: 'Sales / business development — clients, pipeline, outreach', value: 'sales' },
+      { label: 'Marketing / content — writing, campaigns, creative', value: 'marketing' },
+      { label: 'Operations / project management — process, logistics', value: 'ops' },
+      { label: 'Specialist — finance, legal, HR, engineering, design, other', value: 'specialist' }
+    ],
+    feedback: {
+      leader: 'Executives get the most leverage from AI — you\'ll focus on synthesis, drafting, and decision support.',
+      founder: 'Solopreneurs can 3x their throughput with AI. We\'ll focus on high-leverage workflows.',
+      sales: 'Sales is one of the strongest AI use cases — outreach, research, follow-up. You\'ll see big gains quickly.',
+      marketing: 'You\'re in the sweet spot — AI excels at content, brainstorming, and editing.',
+      default: 'Good. We\'ll tailor the examples to your world.'
+    }
+  },
+  {
+    id: 'q_familiarity', section: 'Your starting point', type: 'single',
+    text: 'How familiar are you with AI tools right now?',
+    sub: 'Be honest — there\'s no wrong answer.',
+    options: [
+      { label: '0 — I\'ve barely used it. It intimidates me a little.', value: '0' },
+      { label: '1 — I\'ve tried ChatGPT a few times, nothing stuck.', value: '1' },
+      { label: '2 — I use it occasionally but not strategically.', value: '2' },
+      { label: '3 — I use it weekly, but feel I\'m only scratching the surface.', value: '3' },
+      { label: '4 — I use it most days and want to go deeper.', value: '4' },
+      { label: '5 — I\'m comfortable; I want advanced workflows and nuance.', value: '5' }
+    ],
+    feedback: {
+      '0': 'Perfectly fine. Most people feel exactly like this. We\'re going to keep it practical from the very first step.',
+      '1': 'You\'re further along than you think. We\'ll focus on what makes AI actually stick as a habit.',
+      '2': 'You\'ve got the instinct. Now we turn occasional use into reliable leverage.',
+      '3': 'Good — we\'ll skip the basics and get to the prompting and verification skills that matter.',
+      '4': 'You\'re ready for workflow thinking and tool specialisation. We\'ll skip beginner ground.',
+      '5': 'You\'ll move fast through the foundations. The Workflows and Check tracks will matter most for you.'
+    }
+  },
+  {
+    id: 'q_goals', section: 'Your goals', type: 'multi',
+    text: 'What do you want AI to actually help you with?',
+    sub: 'Pick up to four. Your most-wanted workflows get surfaced first.',
+    maxSelect: 4,
+    options: [
+      { label: 'Write faster (emails, docs, reports, proposals)', value: 'write' },
+      { label: 'Summarise long things (meetings, articles, threads, documents)', value: 'summarize' },
+      { label: 'Research topics and synthesise findings', value: 'research' },
+      { label: 'Brainstorm ideas, angles, options', value: 'brainstorm' },
+      { label: 'Clean up and edit my own writing', value: 'edit' },
+      { label: 'Analyse data, numbers, spreadsheets', value: 'analyze' },
+      { label: 'Create slides, outlines, presentations', value: 'slides' },
+      { label: 'Handle email triage and follow-ups', value: 'email' },
+      { label: 'Review contracts, policies, or dense material', value: 'review' },
+      { label: 'Code / automate small technical tasks', value: 'code' }
+    ]
+  },
+  {
+    id: 'q_barrier', section: 'Your goals', type: 'single',
+    text: 'What\'s been the biggest thing holding you back?',
+    sub: 'Name it and we\'ll address it head-on.',
+    options: [
+      { label: 'I don\'t know how to prompt it properly', value: 'prompting' },
+      { label: 'I don\'t trust the output — it makes things up', value: 'trust' },
+      { label: 'I\'m worried about privacy and sensitive information', value: 'privacy' },
+      { label: 'It feels overwhelming — too many tools, too much noise', value: 'overwhelm' },
+      { label: 'I don\'t have time to learn yet another new thing', value: 'time' },
+      { label: 'I don\'t want to look foolish or dependent on it', value: 'fear' },
+      { label: 'I haven\'t found a real use case for my work yet', value: 'usecase' }
+    ],
+    feedback: {
+      prompting: 'This is the most fixable problem in AI. By the end of the Prompt track you\'ll have a formula that works every time.',
+      trust: 'Healthy instinct — and the Check track is built exactly for this. You\'ll learn to spot what AI gets wrong in 30 seconds.',
+      privacy: 'Smart concern. Your Safety track is personalised to the sensitive information you handle. Nothing generic.',
+      overwhelm: 'That ends today. We strip it down to one tool, one prompt formula, one workflow at a time.',
+      time: 'Fair. Every module in here is 5–10 minutes and ends with one prompt you can use immediately.',
+      fear: 'AI doesn\'t replace judgment — it extends it. You\'ll stay the expert. The tool does the typing.',
+      usecase: 'Your Workflows track is designed for this — real playbooks, not theory.'
+    }
+  },
+  {
+    id: 'q_time', section: 'How you learn', type: 'single',
+    text: 'Realistically, how long can you spend per learning session?',
+    sub: 'We size the pacing to match what you can actually do.',
+    options: [
+      { label: 'About 5 minutes — quick hits only', value: '5' },
+      { label: 'Around 15 minutes — a focused block', value: '15' },
+      { label: '30+ minutes — I can go deep when I sit down', value: '30' }
+    ],
+    feedback: {
+      '5': 'Perfect. Every module is designed for a single coffee.',
+      '15': 'Ideal pacing. You\'ll cover real ground each session.',
+      '30': 'You\'ll move through this quickly. We\'ll surface the deeper Workflows track sooner.'
+    }
+  },
+  {
+    id: 'q_tools', section: 'Your toolkit', type: 'multi',
+    text: 'Which AI tools do you currently have access to?',
+    sub: 'Pick all that apply — we\'ll recommend what fits what you already have.',
+    options: [
+      { label: 'Claude (by Anthropic)', value: 'claude' },
+      { label: 'ChatGPT (by OpenAI)', value: 'chatgpt' },
+      { label: 'Gemini (by Google)', value: 'gemini' },
+      { label: 'Microsoft Copilot (in Word, Outlook, Teams, etc.)', value: 'copilot' },
+      { label: 'Perplexity — for research and search', value: 'perplexity' },
+      { label: 'Notion AI, Grammarly, or built-in AI features', value: 'embedded' },
+      { label: 'None yet — I\'m starting from scratch', value: 'none' },
+      { label: 'I\'m not sure what I have', value: 'unsure' }
+    ]
+  },
+  {
+    id: 'q_sensitive', section: 'Your toolkit', type: 'multi',
+    text: 'What kinds of sensitive information do you work with?',
+    sub: 'This directly shapes your Safety track. We don\'t store any of this.',
+    options: [
+      { label: 'Client or customer data (names, contacts, accounts)', value: 'client' },
+      { label: 'Financial information (pricing, revenue, accounts)', value: 'finance' },
+      { label: 'Legal material (contracts, agreements, compliance)', value: 'legal' },
+      { label: 'Health or medical information', value: 'health' },
+      { label: 'HR / employee information', value: 'hr' },
+      { label: 'Proprietary IP (product, strategy, internal docs)', value: 'ip' },
+      { label: 'Nothing particularly sensitive', value: 'none' }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// STAGE DETECTION
+// ═══════════════════════════════════════════════════════════════════
+function detectStage(answers) {
+  const fam = parseInt(answers.q_familiarity || '0');
+  if (fam <= 1) return 'Curious';
+  if (fam === 2) return 'Explorer';
+  if (fam === 3) return 'Operator';
+  return 'Amplifier';
+}
+
+const STAGE_META = {
+  Curious: {
+    desc: 'You\'re at the starting line — which is the smartest place to be intentional.',
+    color: 'var(--ember)',
+    priority: {
+      title: 'Learn the single prompt formula that works for anything.',
+      body: 'Skip the hype. The only skill that matters at your stage is knowing how to ask. Once you have a repeatable way to structure a request, every tool — Claude, ChatGPT, Copilot — becomes usable. We start you with the 4-part formula in the Prompt track.'
+    }
+  },
+  Explorer: {
+    desc: 'You\'ve dabbled. Now we build the habit of reaching for AI before you reach for a blank page.',
+    color: 'var(--ember)',
+    priority: {
+      title: 'Replace one blank page this week with an AI-assisted draft.',
+      body: 'Occasional use doesn\'t compound. Pick one task you do weekly — a status update, a client email, a meeting recap — and use AI for it five times in a row. Habit beats knowledge.'
+    }
+  },
+  Operator: {
+    desc: 'You\'re using AI weekly. Time to move from "I got a response" to "I got exactly what I needed."',
+    color: 'var(--midnight)',
+    priority: {
+      title: 'Learn to verify output in under 30 seconds.',
+      body: 'At your stage the bottleneck is trust. If you can spot hallucinations and weak reasoning fast, you\'ll use AI on higher-stakes work. The Check track is your next move.'
+    }
+  },
+  Amplifier: {
+    desc: 'You\'re comfortable. The edge now is workflow design and knowing which tool for which job.',
+    color: 'var(--midnight)',
+    priority: {
+      title: 'Build one repeatable workflow that saves you an hour a week.',
+      body: 'Individual prompts are amateur hour. At your level the leverage is in chains: research → draft → edit → format as one pass. The Workflows track is where you invest next.'
+    }
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// CURRICULUM — 6 PANELS, 4 MODULES EACH
+// ═══════════════════════════════════════════════════════════════════
+const BEACONS = [
+  { id: 'learn',     label: 'Understand', icon: 'I',   color: 'var(--ember)' },
+  { id: 'prompt',    label: 'Prompt',     icon: 'II',  color: 'var(--ember)' },
+  { id: 'tools',     label: 'Tools',      icon: 'III', color: 'var(--midnight)' },
+  { id: 'check',     label: 'Verify',     icon: 'IV',  color: 'var(--midnight)' },
+  { id: 'safety',    label: 'Safety',     icon: 'V',   color: 'var(--ruby)' },
+  { id: 'workflows', label: 'Workflows',  icon: 'VI',  color: 'var(--sage)' }
+];
+
+const PANELS = {
+  learn: {
+    hero: {
+      label: 'Track I · Understand',
+      title: 'What AI actually <em>is</em>.',
+      body: 'Strip away the hype. You don\'t need to understand the math — you need a mental model that predicts when AI will help you and when it will waste your time. That\'s what this track gives you.'
+    },
+    modules: [
+      {
+        id: 'learn_1', title: 'What an AI chatbot actually is (no math required)',
+        tag: 'Core concept', minutes: 5,
+        goal: 'Build a mental model of how tools like Claude and ChatGPT generate text — good enough to predict when they\'ll help and when they\'ll miss.',
+        explanation: `Think of modern AI chatbots as **extremely well-read pattern completers**. They\'ve been trained on huge amounts of text and have learned the statistical shape of human writing — what word tends to follow which, what paragraphs tend to answer which questions.<br><br>When you ask it something, it isn\'t "looking up the answer." It\'s generating the response one word at a time, based on what a knowledgeable person\'s reply probably looks like. That single insight explains almost everything about what it\'s good and bad at.`,
+        example: `**It\'s like hiring a very well-read new employee on day one.** They\'ve read every book in the company library, but they\'ve never actually *done* your job, never met your clients, and weren\'t in yesterday\'s meeting. They can write beautifully about anything — but you have to tell them the context, and you have to check their work.`,
+        good: `✓ Writing emails in a voice you describe<br>✓ Explaining a concept in plain language<br>✓ Brainstorming twenty angles on a problem<br>✓ Summarising text you give it`,
+        bad: `✗ Knowing yesterday\'s news (unless it searches)<br>✗ Doing precise math (use a calculator)<br>✗ Knowing your client\'s preferences<br>✗ Telling you it doesn\'t know something`,
+        takeaway: 'AI generates likely-sounding text. Helpful most of the time, wrong some of the time — and you won\'t always be able to tell which. That\'s why context and verification matter.'
+      },
+      {
+        id: 'learn_2', title: 'What AI is genuinely great at',
+        tag: 'Strengths', minutes: 5,
+        goal: 'Memorise the shortlist of tasks where AI reliably delivers — so you stop using it on the wrong things.',
+        explanation: `AI is strongest when the task has three qualities: <strong>text-heavy, pattern-based, and not dependent on private real-time information</strong>. Any time those three line up, AI will likely save you 50–80% of the time you\'d spend doing it manually.<br><br>The tasks below are where AI almost never disappoints — the core "high-leverage five."`,
+        example: `<strong>1. Drafting</strong> — emails, updates, proposals, outlines. Anything where you know what to say but typing is the friction.<br><br><strong>2. Summarising</strong> — long articles, meeting transcripts, dense reports, email threads. Turns an hour of reading into five minutes.<br><br><strong>3. Reformatting</strong> — converting a bullet list into prose, a meeting transcript into action items, a long doc into a one-page brief.<br><br><strong>4. Brainstorming</strong> — generating options. Twenty subject lines, ten counterarguments, five ways to open a presentation.<br><br><strong>5. Explaining</strong> — breaking down anything dense. Ask it to explain like you\'re five, or like a CFO, or in the style of your industry.`,
+        takeaway: 'If a task is text, pattern-based, and doesn\'t need private real-time context — default to AI.'
+      },
+      {
+        id: 'learn_3', title: 'What AI is genuinely bad at',
+        tag: 'Weaknesses', minutes: 5,
+        goal: 'Know the five places AI reliably breaks — so you stop trusting it where it shouldn\'t be trusted.',
+        explanation: `These are the recurring failure modes. Memorise them. If your task sits in one of these buckets, either don\'t use AI — or use it with a verification step.`,
+        example: `<strong>1. Precise facts, especially numbers.</strong> AI will confidently invent statistics, citations, quotes, case names, and dates. Always verify anything specific.<br><br><strong>2. Real-time information.</strong> Unless the tool is explicitly searching the web, its knowledge has a cutoff date. It doesn\'t know today\'s news, stock prices, or who just got promoted.<br><br><strong>3. Math and reasoning chains.</strong> Multi-step calculations, legal logic, complex conditional reasoning — AI often gets the shape right and the details wrong. Use a calculator or a specialist.<br><br><strong>4. Your specific situation.</strong> It doesn\'t know your company, your client\'s last email, your industry\'s quirks — unless you tell it. It will confidently generalise in ways that don\'t fit.<br><br><strong>5. Saying "I don\'t know."</strong> AI is trained to respond. It rarely refuses. That confidence is the dangerous part.`,
+        takeaway: 'When the task needs precision, recency, or true expertise — slow down. AI is a drafter and summariser, not an authority.'
+      },
+      {
+        id: 'learn_4', title: 'Generative AI vs. automation vs. software',
+        tag: 'Jargon decoded', minutes: 4,
+        goal: 'Speak the language in your next meeting without feeling like you\'re guessing.',
+        explanation: `These three terms get mashed together in business conversations — but they mean very different things, and knowing the difference makes you sound clear-headed.`,
+        example: `<strong>Software</strong> does exactly what it was programmed to do. Your accounting software posts a debit when you click "post." Predictable, rule-based, no judgment.<br><br><strong>Automation</strong> is software triggered by events. "When a new lead is added, send them this email." Still rule-based — just hands-off.<br><br><strong>Generative AI</strong> creates new content from a prompt. It doesn\'t follow a fixed rule — it produces a likely-good answer based on patterns. That\'s its power and its risk.<br><br><strong>"AI agents"</strong> = generative AI given the ability to take actions (send emails, update records, browse the web). Powerful, but much higher stakes — because now the unpredictable part is making real decisions, not just drafting text.`,
+        takeaway: 'Software = deterministic. Automation = deterministic + triggered. Generative AI = probabilistic. Agents = probabilistic + acting.'
+      }
+    ]
+  },
+
+  prompt: {
+    hero: {
+      label: 'Track II · Prompt',
+      title: 'How to <em>talk</em> to AI — reliably.',
+      body: 'Most people\'s disappointment with AI is actually disappointment with their own prompts. This track gives you one formula that works for any task, side-by-side before/after examples, and ready-to-use templates. Bookmark this track.'
+    },
+    modules: [
+      {
+        id: 'prompt_1', title: 'The 4-part prompt formula (T.C.O.C.)',
+        tag: 'The method', minutes: 6,
+        goal: 'Walk away with a single framework you can apply to any task. One formula, endless uses.',
+        explanation: `Every effective prompt has four parts. You can name them anything — we call it <strong>T.C.O.C.</strong>:<br><br><strong>T — Task.</strong> What do you want it to do? Use a clear verb: "draft," "summarise," "rewrite," "list."<br><strong>C — Context.</strong> What does it need to know? Who you are, who it\'s for, what\'s happened before.<br><strong>O — Output.</strong> What form should the answer take? Bullets? 200 words? A table? A subject line plus body?<br><strong>C — Constraints.</strong> What should it avoid, stay under, or make sure of? Tone, length, things to include, things to skip.<br><br>Leave any one of these out and quality drops sharply.`,
+        weak: `Write me an email to a client about our new product.`,
+        strong: `Task: Draft a short email to my client Sarah announcing our new onboarding feature.\nContext: She\'s a VP of Operations at a mid-sized logistics firm. We shipped her team a month ago. She appreciates brevity and hates marketing language.\nOutput: Under 120 words. Subject line plus body.\nConstraints: Friendly but professional. No superlatives. One clear CTA — book a 15-minute walkthrough.`,
+        why: 'The weak prompt gives AI no way to match your situation — so it picks the average of every customer email ever written. The strong prompt puts you, Sarah, and the CTA into the picture. You\'ll rarely need to edit it twice.',
+        template: `Task: [what you want done, with a clear verb]\nContext: [who you are, who it\'s for, what\'s happened]\nOutput: [format, length, structure]\nConstraints: [tone, things to avoid, must-includes]`,
+        takeaway: 'Task, Context, Output, Constraints. Every time. Fast to type once you memorise it.'
+      },
+      {
+        id: 'prompt_2', title: 'Weak vs. strong — five before-and-afters',
+        tag: 'Pattern recognition', minutes: 7,
+        goal: 'Train your eye to feel the difference between a thin prompt and a rich one.',
+        explanation: `Quality of output tracks quality of input, almost perfectly. The difference between a bad prompt and a good one is rarely cleverness — it\'s specificity. Five common examples:`,
+        example: `<strong>1. Summarising a meeting</strong><br>Weak: <em>"Summarise this meeting."</em><br>Strong: <em>"Summarise this meeting in three sections: Decisions made, Open questions, Action items with owners. Max 200 words. Skip small talk."</em><br><br><strong>2. Drafting a LinkedIn post</strong><br>Weak: <em>"Write a LinkedIn post about leadership."</em><br>Strong: <em>"Draft a 150-word LinkedIn post from the perspective of a COO, about the lesson that process beats willpower. First person, one concrete example, no hashtags, no emojis."</em><br><br><strong>3. Researching a topic</strong><br>Weak: <em>"Tell me about employee retention."</em><br>Strong: <em>"I\'m preparing a 20-minute talk for C-suite executives on employee retention. Give me the 5 most cited drivers, a counterintuitive finding, and one statistic I should double-check."</em><br><br><strong>4. Editing writing</strong><br>Weak: <em>"Make this better."</em><br>Strong: <em>"Tighten this paragraph. Cut 30%. Keep the meaning. Don\'t change my voice — I write short sentences and don\'t use adverbs."</em><br><br><strong>5. Brainstorming</strong><br>Weak: <em>"Give me ideas for a product launch."</em><br>Strong: <em>"Give me 15 distinct ideas for launching a B2B SaaS tool to mid-market HR teams. Range from low-cost/creative to premium/high-touch. One sentence each."</em>`,
+        takeaway: 'A prompt that names the audience, the format, and the constraint gets you 80% of the way there before you\'ve asked for anything specific.'
+      },
+      {
+        id: 'prompt_3', title: 'The iteration loop — never settle for the first answer',
+        tag: 'The rhythm', minutes: 5,
+        goal: 'Stop treating AI output as final. Learn the 3-step loop that makes it actually good.',
+        explanation: `The most common mistake: treating the first response as the final answer. AI works like conversation — each follow-up improves the draft. Three moves account for 90% of improvement:<br><br><strong>1. "Shorter / tighter."</strong> First drafts are almost always too long. Ask for it again at half the length.<br><strong>2. "In the voice of [x]."</strong> Re-draft in a specific register: plainer, more formal, more confident, more skeptical.<br><strong>3. "What would make this stronger / what\'s missing?"</strong> Ask the AI to critique its own output. Then ask it to apply the critique.<br><br>Three rounds of this produces output you\'d be proud to send.`,
+        example: `<strong>Round 1:</strong> Give the T.C.O.C. prompt. Get a first draft.<br><strong>Round 2:</strong> "Tighten by 30%. Cut anything generic."<br><strong>Round 3:</strong> "What would make this more persuasive to a skeptical CFO? Apply those changes."<br><br>Total time: under five minutes. The final output is usually better than what you\'d have written yourself in an hour.`,
+        template: `[Your first T.C.O.C. prompt]\n\n[After first response:]\nTighten this by 30%. Cut anything generic. Keep the specific details.\n\n[After second response:]\nWhat would make this stronger for [audience]? List three changes, then apply them.`,
+        takeaway: 'First drafts are raw material. Three rounds of critique turn them into finished work.'
+      },
+      {
+        id: 'prompt_4', title: 'Role-setting — the one-line move that changes everything',
+        tag: 'Pro move', minutes: 4,
+        goal: 'Learn the single most underused prompt technique: telling the AI who to be.',
+        explanation: `Start your prompt with one sentence that sets the AI\'s role. This shifts the "voice" it draws from, the vocabulary it uses, and the assumptions it makes.<br><br>It\'s not magic — it\'s just a strong signal about what kind of answer you want.`,
+        example: `<strong>Without role:</strong><br><em>"Review this proposal and tell me if it\'s good."</em><br>→ You get a generic, surface-level reaction.<br><br><strong>With role:</strong><br><em>"You are a skeptical procurement director at a Fortune 500 company. You\'ve seen hundreds of proposals. Review this and tell me the 3 things that would make you decline."</em><br>→ You get a sharp, specific critique from a believable perspective.<br><br><strong>More useful roles to try:</strong><br>• A writing coach who cuts ruthlessly<br>• A 12-year-old, to check if explanations are simple enough<br>• A hostile reviewer looking for weaknesses<br>• An expert in your industry<br>• A translator converting jargon into plain language`,
+        template: `You are [specific role with a posture]. You\'ve [relevant experience].\n\nTask: [what you want them to do]\nContext: [situation details]\nOutput: [format]\nConstraints: [boundaries]`,
+        takeaway: 'Don\'t just say what you want done — say who you want doing it. One sentence, enormous shift.'
+      }
+    ]
+  },
+
+  tools: {
+    hero: {
+      label: 'Track III · Tools',
+      title: 'Which AI for which <em>job</em>.',
+      body: 'The tool paralysis is real — and mostly solvable. Here\'s the honest map of which tool shines where, which ones you probably already have access to, and where free gets you 80% of what paid would.'
+    },
+    modules: [
+      {
+        id: 'tools_1', title: 'The four major AI chatbots, honestly compared',
+        tag: 'The landscape', minutes: 6,
+        goal: 'Pick one primary tool and stop overthinking. All four are genuinely good — here\'s how they differ in practice.',
+        explanation: `The general-purpose AI chatbot market is dominated by four players. For 95% of professional tasks, any of them works. The differences start to matter at the edges.`,
+        toolCards: [
+          {
+            name: 'Claude', maker: 'by Anthropic', badge: 'Writing-first', badgeColor: '#c45a2a',
+            stripe: '#c45a2a', url: 'https://claude.ai',
+            desc: 'Strong prose, long-document handling, thoughtful reasoning. Known for safety-first design and a more measured tone. Handles 200,000+ words of context per conversation.',
+            useFor: 'First pick for drafting, editing, long documents, and tasks where tone matters.'
+          },
+          {
+            name: 'ChatGPT', maker: 'by OpenAI', badge: 'All-rounder', badgeColor: '#10a37f',
+            stripe: '#10a37f', url: 'https://chatgpt.com',
+            desc: 'The most-used AI tool. Best ecosystem — voice mode, image generation, data analysis, custom GPTs. Widely compatible with browser extensions and third-party integrations.',
+            useFor: 'When you want one tool that does everything — voice, image, code, analysis.'
+          },
+          {
+            name: 'Gemini', maker: 'by Google', badge: 'Google-integrated', badgeColor: '#4285f4',
+            stripe: '#4285f4', url: 'https://gemini.google.com',
+            desc: 'Tight integration with Gmail, Docs, Calendar, and Drive. Strong at pulling from your own Google data. Generous free tier with very long context.',
+            useFor: 'If you live in Google Workspace and want AI that can reference your actual email and docs.'
+          },
+          {
+            name: 'Copilot', maker: 'by Microsoft', badge: 'Office-integrated', badgeColor: '#0078d4',
+            stripe: '#0078d4', url: 'https://copilot.microsoft.com',
+            desc: 'Built into Word, Excel, Outlook, Teams, PowerPoint. Summarises meetings, drafts emails in context, creates slides from documents. Uses GPT-4 underneath.',
+            useFor: 'If your whole org runs on Microsoft 365. Easiest path to AI inside existing workflows.'
+          }
+        ],
+        takeaway: 'Pick one as your primary and build the habit. Tool shopping is a procrastination pattern. The differences don\'t matter until you\'re using AI daily.'
+      },
+      {
+        id: 'tools_2', title: 'Specialists — when to reach past the general chatbots',
+        tag: 'Niche tools', minutes: 5,
+        goal: 'Know the three specialist tools that outperform general chatbots at their specific jobs.',
+        explanation: `For some tasks, a purpose-built tool will beat a general chatbot. You don\'t need many — just one of each type for when the job is big enough to matter.`,
+        example: `<strong>Research with sources — Perplexity.ai</strong><br>Built for search-backed answers with clickable citations. Use it when you need facts from the live web, not a general answer. Free tier works for most people.<br><br><strong>Meeting notes — Granola, Otter, Fireflies</strong><br>Records or transcribes your meetings, then produces summaries, action items, and searchable transcripts. Most have generous free tiers.<br><br><strong>In-document AI — Microsoft Copilot, Google Gemini in Workspace, Notion AI, Grammarly</strong><br>AI built into the tools you\'re already using. The lowest-friction way to build the habit — you don\'t have to switch apps.<br><br><strong>Image generation — Midjourney, DALL-E (inside ChatGPT), Canva AI</strong><br>If you need custom visuals. Most professionals rarely need this — but when you do, purpose-built tools are better than general chatbots.`,
+        takeaway: 'Use one general chatbot as your main driver. Add one specialist tool only when a recurring job gets big enough to justify another tab.'
+      },
+      {
+        id: 'tools_3', title: 'Free vs. paid — where paying actually matters',
+        tag: 'Spend wisely', minutes: 4,
+        goal: 'Know exactly when to upgrade to a paid plan and when the free tier is genuinely enough.',
+        explanation: `Paid tiers ($20/month is standard) mostly unlock: the newest model version, higher usage limits, file uploads, web browsing, image generation, and faster response. For infrequent users, free is plenty.<br><br>Here\'s the honest line.`,
+        example: `<strong>Stick with free if:</strong><br>• You use AI a few times a week<br>• Your tasks are short: emails, summaries, brainstorming<br>• You\'re still experimenting and building the habit<br>• You don\'t need to upload long documents or spreadsheets<br><br><strong>Upgrade to paid when:</strong><br>• You use AI daily and hit usage limits<br>• You regularly upload long documents (reports, transcripts, PDFs)<br>• You need the most recent model for writing quality that represents you<br>• Your company isn\'t giving you an enterprise account<br><br><strong>Rule of thumb:</strong> $20/month pays back in the first week if AI is saving you even two hours of work.`,
+        takeaway: 'Don\'t pay until you\'re using it daily. Then pay immediately — the ROI is fast.'
+      },
+      {
+        id: 'tools_4', title: 'Check what\'s already built in',
+        tag: 'Hidden access', minutes: 3,
+        goal: 'Find the AI you already have access to — most professionals are sitting on tools they don\'t know exist.',
+        explanation: `Your current software stack is quietly shipping AI features. Before you buy anything, check what\'s already there.`,
+        example: `<strong>If you use Microsoft 365:</strong> Look for Copilot buttons in Outlook, Word, Teams, PowerPoint. Ask IT if your plan includes it — enterprise plans often do.<br><br><strong>If you use Google Workspace:</strong> Gemini is built into Gmail, Docs, Sheets, Meet. Look for the "Help me write" button.<br><br><strong>If you use Notion:</strong> Notion AI is built in — space-bar in any doc.<br><br><strong>If you use Slack:</strong> Slack AI can summarise threads and catch you up on channels.<br><br><strong>If you write anything:</strong> Grammarly now has generative features. LinkedIn has built-in post assistance. Apple devices have Apple Intelligence if you have a recent model.<br><br>Five minutes of "what AI is in this tool already" can save you a subscription.`,
+        takeaway: 'The highest-ROI AI tool is often the one you\'re already paying for and don\'t know about.'
+      }
+    ]
+  },
+
+  check: {
+    hero: {
+      label: 'Track IV · Verify',
+      title: 'How to know when AI is <em>wrong</em>.',
+      body: 'Confidence without verification is how smart people get embarrassed. This track is a 30-second habit that separates amateur from professional use — and makes you trustworthy enough to use AI on work that matters.'
+    },
+    modules: [
+      {
+        id: 'check_1', title: 'Hallucinations — what they are and how to spot them',
+        tag: 'The core risk', minutes: 5,
+        goal: 'Understand why AI confidently invents things — and build a reflex for catching it.',
+        explanation: `A <strong>hallucination</strong> is when AI produces a confident, fluent answer that is factually wrong. It\'s not lying — it doesn\'t "know" it\'s wrong. It\'s generating likely-sounding text, and sometimes the most likely-sounding thing isn\'t the true thing.<br><br>Hallucinations are most common in specific categories:`,
+        example: `<strong>Frequent hallucination zones:</strong><br>• <strong>Citations and quotes</strong> — invented papers, fake book quotes, made-up authors<br>• <strong>Statistics and numbers</strong> — plausible-sounding percentages that don\'t exist<br>• <strong>Case names, laws, regulations</strong> — confident-sounding but wrong<br>• <strong>Dates and timelines</strong> — especially for anything recent<br>• <strong>URL and source links</strong> — can look real but lead nowhere<br>• <strong>Specific capabilities or features of products</strong> — AI describes things that don\'t exist<br><br><strong>Red flags that should trigger verification:</strong><br>• Very specific numbers with no source<br>• Direct quotes attributed to named people<br>• References to studies, articles, or cases<br>• Anything you\'d cite in public<br>• Anything time-sensitive ("as of 2024…")`,
+        takeaway: 'AI hallucinates most where specificity is highest. If it feels cited-worthy, treat it as claimed, not proven.'
+      },
+      {
+        id: 'check_2', title: 'The 30-second verification habit',
+        tag: 'The discipline', minutes: 5,
+        goal: 'Install a fast reflex you can run on any output, every time, before you trust it.',
+        explanation: `You don\'t need to re-check everything — just the things that matter if they\'re wrong. A simple three-step filter:`,
+        example: `<strong>Step 1 — Ask: "Would being wrong here embarrass me?"</strong><br>If no (a first-draft email to yourself), move on. If yes (anything going to a client, a boss, or public), continue.<br><br><strong>Step 2 — Scan for verifiable claims.</strong><br>Circle (mentally): specific numbers, quotes, names, dates, laws, product claims. Those are the hallucination zones.<br><br><strong>Step 3 — Verify the critical ones.</strong><br>Fastest methods:<br>• Google the exact quote or statistic — real ones show up<br>• Ask the AI: "Are you sure? What\'s your source?" (it will often retract)<br>• Use a search-backed tool like Perplexity for the same question<br>• Check with a subject matter expert for high-stakes work<br><br><strong>Total time: about 30 seconds for most documents.</strong>`,
+        template: `Before I send this, ask:\n1. Would being wrong here embarrass me? (Yes → continue)\n2. What specific claims in it are checkable? (numbers, quotes, names, dates)\n3. Which ones must I verify before sending?\n4. Fastest way to verify each?`,
+        takeaway: 'Don\'t verify everything. Verify the specific claims in the things that matter. Thirty seconds is usually enough.'
+      },
+      {
+        id: 'check_3', title: 'Ask AI to flag its own uncertainty',
+        tag: 'Pro technique', minutes: 4,
+        goal: 'Turn the AI itself into your first layer of verification by prompting it to admit what it doesn\'t know.',
+        explanation: `AI is bad at volunteering uncertainty — but surprisingly good at expressing it when you ask directly. This is one of the highest-ROI prompt patterns.`,
+        example: `<strong>After any factual response, add:</strong><br><em>"Now mark which parts of that answer you\'re highly confident about, which parts are educated guesses, and which parts you\'re genuinely unsure about. Be honest — don\'t guess to please me."</em><br><br>AI will often retract specific numbers, admit it invented a quote, or flag that something was true a year ago but might have changed. This one follow-up catches most hallucinations before they leave your chat.<br><br><strong>Another powerful pattern:</strong><br><em>"What should I double-check before using this? List the three most likely places you could be wrong."</em>`,
+        template: `[After AI response:]\nGo back through your answer. Mark every claim with one of: CONFIDENT, EDUCATED GUESS, or UNSURE. For anything UNSURE, explain what you\'d need to verify it. Be honest — I\'d rather know now.`,
+        takeaway: 'AI is trained to be helpful. If you ask it to be honest about its limits, it usually will.'
+      },
+      {
+        id: 'check_4', title: 'When to never trust AI without a human expert',
+        tag: 'Hard lines', minutes: 4,
+        goal: 'Draw the line clearly: categories where AI must not be the final answer, full stop.',
+        explanation: `Some decisions are too consequential for AI to be the final layer — no matter how good the prompt. Your professional judgment is non-negotiable here.`,
+        example: `<strong>Always consult a human expert for:</strong><br>• <strong>Legal matters</strong> — contracts, compliance, disputes, anything with liability<br>• <strong>Medical / health decisions</strong> — diagnosis, treatment, medication<br>• <strong>Tax and accounting</strong> — especially anything that touches filings or audits<br>• <strong>Regulatory compliance</strong> — industry rules, data handling, licensing<br>• <strong>Major financial decisions</strong> — investment choices, M&A, debt structure<br>• <strong>HR / employment law</strong> — firing, classification, discrimination<br>• <strong>Security / cybersecurity</strong> — incident response, vulnerability assessment<br><br>Use AI in these areas to <strong>draft</strong>, <strong>summarise</strong>, or <strong>prepare for a conversation with the expert</strong>. Never to replace the expert.`,
+        takeaway: 'AI is a tireless first-pass researcher, not a qualified professional. When the decision has legal, medical, or financial stakes — AI prepares you, the expert decides.'
+      }
+    ]
+  },
+
+  safety: {
+    hero: {
+      label: 'Track V · Safety',
+      title: 'What never to <em>paste in</em>.',
+      body: 'Most professionals\' first privacy mistake is assuming AI is like Word — isolated and private. It isn\'t. This track draws the clear lines, personalised to the kind of data you actually handle.'
+    },
+    modules: [
+      {
+        id: 'safety_1', title: 'Default assumption: it\'s not private',
+        tag: 'Mental model', minutes: 4,
+        goal: 'Reset your baseline assumption about AI and privacy — the mental model everyone else gets wrong.',
+        explanation: `Here\'s the simple default to carry into every interaction: <strong>assume the AI company could potentially review what you send, and assume it might be used to improve future models</strong> unless you have explicit enterprise-grade protections.<br><br>Many tools let you turn off training on your data in settings — do it. Enterprise plans (like Microsoft 365 Copilot, ChatGPT Team/Enterprise, Claude for Work) provide much stronger contractual guarantees. Free consumer tools provide the weakest.`,
+        example: `<strong>The paste test:</strong> Before pasting anything, ask yourself:<br><em>"If this text showed up tomorrow in a leaked training dataset or was reviewed by a stranger at the AI company — would I be in trouble?"</em><br><br>If yes, don\'t paste. Either redact first, or use a different tool, or do the work without AI.<br><br>This single test solves 90% of real-world privacy decisions.`,
+        takeaway: 'AI tools are not Word documents. Treat them like sending an email to an outside vendor — because that\'s closer to the truth.'
+      },
+      {
+        id: 'safety_2', title: 'The redact-then-prompt workflow',
+        tag: 'Your superpower', minutes: 5,
+        goal: 'Learn the one workflow that lets you use AI on sensitive material safely.',
+        explanation: `You don\'t have to choose between "use AI" and "protect confidentiality." Most work involving sensitive information can be AI-assisted if you redact first.<br><br>The principle: <strong>AI needs the shape of the problem, not the identity</strong>. If you can describe the situation without the names, numbers, or proprietary details, you get the benefit without the risk.`,
+        example: `<strong>Instead of:</strong><br><em>"Draft a response to this email from Acme Corp\'s CFO Jane Smith about her complaint that our Q3 invoice was $47,200 instead of the quoted $38,000."</em><br><br><strong>Do:</strong><br><em>"Draft a response to a client\'s CFO who is complaining that our quarterly invoice was about 25% higher than the quoted amount. Acknowledge the discrepancy, explain we\'ll investigate, commit to a resolution date. Professional, not defensive, no admission of fault."</em><br><br>You get a better draft — and no private information left your building. Paste the real names in afterward.`,
+        template: `Instead of real names / numbers / details, use: [Client], [CFO], [Amount], [Product X].\n\nThen:\nDraft a [type of document] about [redacted situation described in general terms].\nContext: [your role], [general industry context], [outcome you want].\nOutput: [format, length].\nConstraints: [tone, things to include/avoid].`,
+        takeaway: 'Describe the shape, not the names. Redact first, personalise after. Most sensitive work can use AI this way.'
+      },
+      {
+        id: 'safety_3', title: 'The four categories and what each allows',
+        tag: 'Clear lines', minutes: 6,
+        goal: 'Get a concrete rule for each type of sensitive data — no more guessing.',
+        explanation: `Different categories have different risk profiles and legal implications. Here\'s a practical framework.`,
+        example: `<strong>1. Client / customer information (names, contacts, accounts)</strong><br>Baseline: Redact names and identifying details before pasting. Use placeholders like [Client] or [Customer A].<br>Check your company\'s data-handling policy — some prohibit any external AI use with customer data entirely.<br><br><strong>2. Financial information (revenue, pricing, forecasts)</strong><br>Internal-only numbers: Don\'t paste into free consumer AI. Use enterprise plans with contractual protections, or describe in ranges ("about 20% above target").<br>Public-facing numbers (published financials): Safer — it\'s already public.<br><br><strong>3. Legal material (contracts, agreements, compliance)</strong><br>Two rules: (a) Never paste anything under NDA or attorney-client privilege into a consumer tool. (b) Don\'t rely on AI output for legal decisions — draft only, always route to counsel.<br><br><strong>4. Health / HR / highly regulated data</strong><br>HIPAA-covered info, personal HR files, PII in regulated industries: don\'t put this into general AI tools at all. If your org has provided a compliant enterprise tool, use that. Otherwise, redact to the point of abstraction or skip the AI entirely.<br><br><strong>Proprietary IP (strategy, product, internal docs)</strong><br>If leaking this would meaningfully hurt your company, treat it like financial info — enterprise only, or redact aggressively.`,
+        takeaway: 'Four categories, three rules: redact, use enterprise, or skip. When unsure — default to skip and ask your ops or IT team.'
+      },
+      {
+        id: 'safety_4', title: 'Ask these five questions before your next paste',
+        tag: 'The checklist', minutes: 3,
+        goal: 'A five-question mental checklist that takes 20 seconds and prevents almost every privacy mistake.',
+        explanation: `Keep this short checklist somewhere you\'ll see it before prompting. Running through it before high-stakes pastes will save you from 95% of avoidable mistakes.`,
+        example: `<strong>1. Does this text contain names, specific identifiers, or account numbers?</strong><br>→ If yes, redact or replace with placeholders.<br><br><strong>2. Would my employer, a client, or a regulator be upset if this was shared?</strong><br>→ If yes, either use an enterprise tool or rewrite generically.<br><br><strong>3. Is this covered by a contract — NDA, privilege, confidentiality clause?</strong><br>→ If yes, stop. Check with legal or use only approved tools.<br><br><strong>4. Am I using a free consumer tool or an enterprise-grade one?</strong><br>→ Consumer tools = higher caution. Enterprise (with your company\'s contract) = more latitude.<br><br><strong>5. Have I turned off "use my data for training" in settings?</strong><br>→ Most tools have this toggle. It\'s worth the two minutes once.`,
+        takeaway: 'Five questions, twenty seconds. The cheapest insurance policy in professional AI use.'
+      }
+    ]
+  },
+
+  workflows: {
+    hero: {
+      label: 'Track VI · Workflows',
+      title: 'Playbooks you can use <em>today</em>.',
+      body: 'Copy these templates. Customise the bracketed parts. Paste into your AI of choice. Each one is a workflow a busy professional actually runs — not a theoretical exercise. The fastest path from "learning AI" to "using AI."'
+    },
+    modules: [
+      {
+        id: 'flow_1', title: 'Turn a long meeting into action items',
+        tag: 'Playbook', minutes: 4,
+        goal: 'Take a meeting transcript or notes and produce decisions, open questions, and action items with owners — under two minutes.',
+        explanation: `The highest-return meeting workflow. Either paste a transcript (from Zoom, Teams, Otter, Granola) or your own notes. The structure forces AI to separate decisions from actions from unresolved items — which is the hard part of most meeting summaries.`,
+        template: `You are an executive assistant producing a tight meeting summary for leaders who weren\'t there.\n\nContext: [Type of meeting — weekly team sync / client review / board meeting / brainstorm].\nAttendees: [Names or roles].\n\nOutput in exactly this format:\n1. DECISIONS (3–5 bullets, what was agreed)\n2. OPEN QUESTIONS (what\'s unresolved, needs follow-up)\n3. ACTION ITEMS (bullet list: what / who / by when)\n4. RED FLAGS (anything that surprised you — disagreements, risks, unclear scope)\n\nConstraints: Max 250 words total. Skip small talk. Be specific about who owns each action.\n\nHere is the transcript/notes:\n[Paste here]`,
+        takeaway: 'A 45-minute meeting becomes a 2-minute summary a colleague can actually act on. Sent via email within 10 minutes of the meeting ending — this one workflow alone changes your reputation.'
+      },
+      {
+        id: 'flow_2', title: 'Draft a client email you\'re avoiding',
+        tag: 'Playbook', minutes: 4,
+        goal: 'Break the "staring at a blank reply" loop. Get a solid 80% draft in sixty seconds.',
+        explanation: `Works best for the tough ones — a client asking for a refund, following up after a missed deadline, delivering news they won\'t love. AI won\'t write the perfect version, but it will produce a starting structure that breaks the paralysis.`,
+        template: `You are an experienced account manager writing on my behalf.\n\nSituation: [One paragraph describing what happened — keep it factual]\nMy relationship with the recipient: [New client / long-term / tense / friendly]\nWhat I want from this email: [The specific outcome — meeting booked / acknowledgement / buying time / clarifying expectations]\nTone: [Professional + warm / formal / direct / apologetic-but-not-groveling]\n\nOutput:\n- Subject line\n- Email body, under 150 words\n- One clear next step for the recipient\n\nConstraints: No hedging language. No "I hope this email finds you well." Acknowledge the situation directly in the first sentence. End with a specific ask, not a vague offer.`,
+        takeaway: 'Never stare at a blank reply again. The first AI draft is rarely what you send — but it\'s the starting point that unsticks you.'
+      },
+      {
+        id: 'flow_3', title: 'Research a competitor / topic / person in 10 minutes',
+        tag: 'Playbook', minutes: 5,
+        goal: 'Produce a defensible briefing — with verified sources — before a meeting.',
+        explanation: `Best run in a tool with web search built in (ChatGPT, Gemini, Claude with web search, or Perplexity for the research phase). The power is in the structure — you\'re forcing the AI to produce something reviewable, not just a wall of text.`,
+        template: `You are a senior analyst producing a pre-meeting briefing.\n\nSubject: [Company / topic / person]\nWhy I\'m meeting / researching them: [Context]\nMeeting is in: [Time available — 10 min / 1 hour / tomorrow]\n\nProduce a briefing with these sections:\n1. SNAPSHOT — one paragraph. Who/what, key facts.\n2. FIVE THINGS I SHOULD KNOW going into this meeting.\n3. THREE SMART QUESTIONS to ask — the kind a prepared person would.\n4. ONE RISK or watch-out they might not volunteer.\n5. SOURCES — link the 3 most important ones you used.\n\nConstraints: Flag anything you\'re unsure about with [VERIFY]. Don\'t fabricate sources. If you can\'t find something, say so.`,
+        takeaway: 'The [VERIFY] flag is the most important line. AI with instruction to flag uncertainty is 10x more trustworthy than AI on its own.'
+      },
+      {
+        id: 'flow_4', title: 'Clean up your own writing',
+        tag: 'Playbook', minutes: 4,
+        goal: 'Turn a rough draft into publishable prose — while keeping your voice.',
+        explanation: `The editing workflow most people get wrong. The key is telling the AI what your voice is, and being explicit about what <em>not</em> to change. Without that, it will sand your writing into generic AI-speak.`,
+        template: `Edit the text below.\n\nMy voice: [Short description — "I write short sentences. No jargon. Skeptical but not cynical. No exclamation points." Or paste in 2–3 samples of your past writing for reference.]\n\nWhat to do:\n- Tighten by 20–30%\n- Cut adverbs and filler words\n- Fix any unclear sentences\n- Flag any claim that seems too confident or needs a source\n\nWhat NOT to do:\n- Don\'t add flourishes or AI-style transitions ("In today\'s fast-paced world…")\n- Don\'t change my core structure or argument\n- Don\'t add anything I didn\'t say\n\nReturn the edited version. Then, below it, list the 3 biggest changes you made and why.\n\nText to edit:\n[Paste here]`,
+        takeaway: 'The "what NOT to do" instructions matter more than the "what to do" ones. AI defaults to homogenising prose — explicit guardrails keep your voice intact.'
+      }
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// DAILY INSIGHTS — rotates by date
+// ═══════════════════════════════════════════════════════════════════
+const INSIGHTS = [
+  "AI doesn\'t know what it doesn\'t know. Always ask it to flag uncertainty.",
+  "The best prompt is usually the one that names the audience and the constraint.",
+  "A first draft from AI is raw material — not a finished product. Iterate twice.",
+  "If being wrong here would embarrass you, verify the specific claims before sending.",
+  "You are still the expert. AI is the typist.",
+  "Redact before you paste. The AI needs the shape of the problem — not the names.",
+  "The strongest prompt move is one sentence: ‘You are a [specific role with a posture].\'",
+  "Hallucinations cluster where specificity is highest — numbers, quotes, citations, dates.",
+  "Tool shopping is procrastination. Pick one, use it for a month, then decide.",
+  "Asking AI ‘what would make this stronger?\' almost always produces a better version.",
+  "Three rounds of critique beat one brilliant prompt. Iteration is the skill.",
+  "If you wouldn\'t email it to a vendor, don\'t paste it into a consumer AI tool.",
+  "The 30-second verification habit is what separates amateur from professional use.",
+  "‘Make it shorter\' is the single most powerful follow-up prompt.",
+  "AI is strongest with text, patterns, and public knowledge — weakest with math, news, and your context.",
+  "Legal, medical, financial. Three areas where AI drafts and humans decide. Always.",
+  "Generic prompts get generic output. Ten seconds of specificity saves ten minutes of editing.",
+  "Every professional should know their company\'s AI policy. It\'s a five-minute conversation.",
+  "Your first instinct that something feels ‘too confident\' is usually right. Check it.",
+  "Most AI mistakes aren\'t hallucinations. They\'re missing context you didn\'t provide.",
+  "The question ‘what\'s my role in this prompt?\' is worth more than any tool upgrade.",
+  "A tool you use daily beats a better tool you use monthly.",
+  "Saying ‘in the voice of [x]\' changes AI output more than any clever instruction.",
+  "AI speed is your gain, but AI quality is still your call.",
+  "Never trust AI with the first draft of something that matters — trust it with the third.",
+  "‘List three ways you might be wrong\' is a killer follow-up. Use it often.",
+  "The highest-ROI AI tool is usually the one already built into software you\'re paying for.",
+  "If the task is text, patterned, and public — default to AI. Otherwise, slow down.",
+  "AI writing well about something doesn\'t mean AI is right about it.",
+  "Privacy rule: the free tier is a stranger you just met. Treat it accordingly."
+];
+
+function todaysInsight() {
+  const now = new Date();
+  const seed = now.getFullYear() * 1000 + now.getMonth() * 31 + now.getDate();
+  return INSIGHTS[seed % INSIGHTS.length];
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════════════════════════
+let answers = STORE.get('answers') || {};
+let currentQ = 0;
+let activeQs = [];
+let completed = STORE.get('completed') || {};
+let activePanel = 'learn';
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// INITIAL LOAD — resume or welcome
+// ═══════════════════════════════════════════════════════════════════
+function init() {
+  const state = STORE.get('state'); // 'intake' | 'roadmap' | 'dashboard'
+  if (state === 'dashboard') {
+    showDashboard();
+  } else if (state === 'roadmap') {
+    showRoadmap();
+  } else if (state === 'intake' && Object.keys(answers).length > 0) {
+    startIntake();
+  }
+}
+
+function confirmReset() {
+  if (confirm('This will clear your intake answers and lesson progress on this device. Continue?')) {
+    STORE.clearAll();
+    answers = {};
+    completed = {};
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-welcome').classList.add('active');
+    document.getElementById('progress-wrap').classList.remove('visible');
+    toast('Progress reset');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// INTAKE FLOW
+// ═══════════════════════════════════════════════════════════════════
+function startIntake() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-intake').classList.add('active');
+  document.getElementById('progress-wrap').classList.add('visible');
+  STORE.set('state', 'intake');
+  activeQs = QUESTIONS.slice();
+  // Resume on the first unanswered question
+  currentQ = 0;
+  for (let i = 0; i < activeQs.length; i++) {
+    const q = activeQs[i];
+    const a = answers[q.id];
+    const isAnswered = (q.type === 'multi') ? (Array.isArray(a) && a.length > 0) : (a != null && a !== '');
+    if (!isAnswered) { currentQ = i; break; }
+    if (i === activeQs.length - 1 && isAnswered) { showRoadmap(); return; }
+  }
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuestion() {
+  const q = activeQs[currentQ];
+  if (!q) { showRoadmap(); return; }
+
+  const total = activeQs.length;
+  const pct = Math.round((currentQ / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = (currentQ + 1) + ' of ' + total;
+  document.getElementById('progress-section').textContent = q.section;
+
+  const prev = answers[q.id];
+  const qText = typeof q.text === 'function' ? q.text(answers) : q.text;
+  const qSub = typeof q.sub === 'function' ? q.sub(answers) : (q.sub || '');
+
+  let inputHtml = '';
+  let feedbackHtml = '';
+
+  if (prev && q.feedback && typeof prev === 'string') {
+    const fb = q.feedback[prev] || q.feedback.default;
+    if (fb) feedbackHtml = `<div class="feedback show">${fb}</div>`;
+  }
+
+  if (q.type === 'name') {
+    inputHtml = `<div class="name-input-wrap">
+      <input class="name-input" type="text" id="name-input" placeholder="Your first name…" value="${escapeAttr(prev || '')}"
+        oninput="answers['q_name']=this.value.trim(); STORE.set('answers', answers); document.getElementById('btn-next').disabled=this.value.trim().length===0"
+        autocomplete="given-name" autofocus>
+    </div>`;
+  } else if (q.type === 'single') {
+    inputHtml = `<div class="options">` + q.options.map(o =>
+      `<button class="option${prev === o.value ? ' selected' : ''}" onclick="selectSingle('${q.id}','${o.value}', this)">
+        <div class="opt-dot"></div>${o.label}
+      </button>`
+    ).join('') + `</div>`;
+  } else if (q.type === 'multi') {
+    const arr = Array.isArray(prev) ? prev : [];
+    inputHtml = `<div class="options">` + q.options.map(o =>
+      `<button class="option multi${arr.includes(o.value) ? ' selected' : ''}" onclick="toggleMulti('${q.id}','${o.value}', this, ${q.maxSelect || 99})">
+        <div class="opt-dot"></div>${o.label}
+      </button>`
+    ).join('') + `</div>`;
+  }
+
+  const isLast = currentQ === activeQs.length - 1;
+  const nameRef = answers.q_name ? escapeHtml(answers.q_name) + '\'s' : 'my';
+  const nextLabel = isLast ? `Build ${nameRef} roadmap →` : 'Continue →';
+  const disabled = isAnswerDisabled(q);
+
+  document.getElementById('question-card').innerHTML = `
+    <div class="q-section-label">${q.section}</div>
+    <div class="q-text">${qText}</div>
+    ${qSub ? `<div class="q-sub">${qSub}</div>` : ''}
+    ${feedbackHtml}
+    ${inputHtml}
+    <div class="q-nav">
+      ${currentQ > 0 ? `<button class="btn-back" onclick="prevQuestion()">← Back</button>` : ''}
+      <div class="spacer"></div>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" ${disabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>
+  `;
+}
+
+function isAnswerDisabled(q) {
+  const a = answers[q.id];
+  if (q.type === 'multi') return !Array.isArray(a) || a.length === 0;
+  if (q.type === 'name') return !a || a.length === 0;
+  return !a;
+}
+
+function selectSingle(qid, value, el) {
+  answers[qid] = value;
+  STORE.set('answers', answers);
+  document.querySelectorAll('.option:not(.multi)').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const q = activeQs[currentQ];
+  if (q.feedback) {
+    const fb = q.feedback[value] || q.feedback.default;
+    let bubble = document.querySelector('.feedback');
+    if (!bubble) {
+      bubble = document.createElement('div');
+      bubble.className = 'feedback';
+      const opts = document.querySelector('.options');
+      opts.parentNode.insertBefore(bubble, opts);
+    }
+    if (fb) { bubble.innerHTML = fb; bubble.classList.add('show'); }
+    else { bubble.classList.remove('show'); }
+  }
+  document.getElementById('btn-next').disabled = false;
+}
+
+function toggleMulti(qid, value, el, max) {
+  let arr = Array.isArray(answers[qid]) ? [...answers[qid]] : [];
+  if (arr.includes(value)) {
+    arr = arr.filter(v => v !== value);
+    el.classList.remove('selected');
+  } else {
+    if (arr.length >= max) {
+      toast(`Pick up to ${max}`);
+      return;
+    }
+    arr.push(value);
+    el.classList.add('selected');
+  }
+  answers[qid] = arr;
+  STORE.set('answers', answers);
+  document.getElementById('btn-next').disabled = arr.length === 0;
+}
+
+function nextQuestion() {
+  if (isAnswerDisabled(activeQs[currentQ])) return;
+  if (currentQ < activeQs.length - 1) {
+    currentQ++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showRoadmap();
+  }
+}
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ROADMAP
+// ═══════════════════════════════════════════════════════════════════
+function showRoadmap() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-roadmap').classList.add('active');
+  document.getElementById('progress-wrap').classList.remove('visible');
+  STORE.set('state', 'roadmap');
+  renderRoadmap();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderRoadmap() {
+  const stage = detectStage(answers);
+  const meta = STAGE_META[stage];
+  const name = answers.q_name || '';
+  const goals = answers.q_goals || [];
+  const barrier = answers.q_barrier || '';
+  const time = answers.q_time || '15';
+  const fam = parseInt(answers.q_familiarity || '0');
+
+  // Goal label map
+  const goalLabels = {
+    write: 'Writing faster', summarize: 'Summarising long content', research: 'Research & synthesis',
+    brainstorm: 'Brainstorming', edit: 'Editing your own work', analyze: 'Data & spreadsheet analysis',
+    slides: 'Creating slides & outlines', email: 'Email triage', review: 'Reviewing dense material',
+    code: 'Coding & small automations'
+  };
+  const selectedGoals = goals.map(g => goalLabels[g] || g).slice(0, 3).join(' · ');
+
+  const barrierMessage = {
+    prompting: 'start in Track II — Prompt',
+    trust: 'start in Track IV — Verify',
+    privacy: 'start in Track V — Safety',
+    overwhelm: 'start in Track I — Understand',
+    time: 'start with a single 5-minute module and build from there',
+    fear: 'start in Track I — Understand (it demystifies faster than anything)',
+    usecase: 'start in Track VI — Workflows'
+  }[barrier] || 'start in Track II — Prompt';
+
+  // 30/90/365 day timeline
+  const timeline = buildTimeline(stage, goals, time, fam);
+
+  // Closing
+  const closing = buildClosing(stage, name, goals);
+
+  document.getElementById('roadmap-content').innerHTML = `
+    <div class="roadmap-header">
+      <div class="stage-badge">Your Stage · ${stage}</div>
+      <h1>${name ? name + ',' : ''} here\'s your <em>roadmap</em>.</h1>
+      <p>${meta.desc}</p>
+    </div>
+
+    <div class="priority-box">
+      <div class="priority-label">Your single most important move right now</div>
+      <h2>${meta.priority.title}</h2>
+      <p>${meta.priority.body}</p>
+      <div class="stage-note">We recommend you ${barrierMessage}. Based on your goals${selectedGoals ? ' — ' + selectedGoals : ''} — this order will pay back fastest.</div>
+    </div>
+
+    <div class="roadmap-section">
+      <div class="rs-label"><strong>01</strong>&nbsp;&nbsp;Your path, over time</div>
+      <div class="timeline-tabs">
+        <button class="tl-tab active" onclick="switchTL('30')" data-tl="30">30 days<span class="tl-tab-sub">Foundation</span></button>
+        <button class="tl-tab" onclick="switchTL('90')" data-tl="90">90 days<span class="tl-tab-sub">Fluency</span></button>
+        <button class="tl-tab" onclick="switchTL('365')" data-tl="365">1 year<span class="tl-tab-sub">Leverage</span></button>
+      </div>
+      <div class="tl-pane active" id="tl-30">
+        <div class="tl-horizon">First 30 days</div>
+        <div class="tl-theme">${timeline.d30.theme}</div>
+        <div class="tl-tagline">${timeline.d30.tagline}</div>
+        <div class="tl-milestones">${timeline.d30.milestones.map((m, i) => `
+          <div class="tl-milestone">
+            <div class="tl-milestone-num">${String(i+1).padStart(2,'0')}</div>
+            <div><div class="tl-m-title">${m.title}</div><div class="tl-m-desc">${m.desc}</div></div>
+          </div>`).join('')}</div>
+      </div>
+      <div class="tl-pane" id="tl-90">
+        <div class="tl-horizon">First 90 days</div>
+        <div class="tl-theme">${timeline.d90.theme}</div>
+        <div class="tl-tagline">${timeline.d90.tagline}</div>
+        <div class="tl-milestones">${timeline.d90.milestones.map((m, i) => `
+          <div class="tl-milestone">
+            <div class="tl-milestone-num">${String(i+1).padStart(2,'0')}</div>
+            <div><div class="tl-m-title">${m.title}</div><div class="tl-m-desc">${m.desc}</div></div>
+          </div>`).join('')}</div>
+      </div>
+      <div class="tl-pane" id="tl-365">
+        <div class="tl-horizon">First year</div>
+        <div class="tl-theme">${timeline.d365.theme}</div>
+        <div class="tl-tagline">${timeline.d365.tagline}</div>
+        <div class="tl-milestones">${timeline.d365.milestones.map((m, i) => `
+          <div class="tl-milestone">
+            <div class="tl-milestone-num">${String(i+1).padStart(2,'0')}</div>
+            <div><div class="tl-m-title">${m.title}</div><div class="tl-m-desc">${m.desc}</div></div>
+          </div>`).join('')}</div>
+      </div>
+    </div>
+
+    <div class="roadmap-section">
+      <div class="rs-label"><strong>02</strong>&nbsp;&nbsp;What comes next</div>
+      <div class="rs-title">You get your personal learning dashboard.</div>
+      <div class="rs-body">Six tracks, twenty-four modules, all designed to be completed in 5–10 minutes each. Your progress saves automatically on this device. Every module ends with a copy-paste prompt you can use at work the same day.<br><br>Return as often as you like — it\'ll remember where you left off.</div>
+    </div>
+
+    <div class="roadmap-closing">
+      <p>${closing}</p>
+      <div class="roadmap-cta">
+        <button class="btn btn-primary" onclick="showDashboard()">Open my dashboard →</button>
+        <button class="btn btn-ghost" onclick="window.print()">Print this roadmap</button>
+      </div>
+    </div>
+  `;
+}
+
+function switchTL(key) {
+  document.querySelectorAll('.tl-tab').forEach(t => t.classList.toggle('active', t.dataset.tl === key));
+  document.querySelectorAll('.tl-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tl-' + key).classList.add('active');
+}
+
+function buildTimeline(stage, goals, time, fam) {
+  // 30-day
+  const d30 = {
+    theme: fam <= 1 ? 'Demystify and start the habit.' : fam <= 3 ? 'Turn occasional use into a reliable reflex.' : 'Tighten your prompting and install verification.',
+    tagline: 'The next 30 days are about friction — remove it, build the reflex of reaching for AI.',
+    milestones: []
+  };
+  d30.milestones.push({ title: 'Finish Tracks I & II', desc: 'Understand and Prompt. Five short modules. Gives you the mental model and the formula.' });
+  d30.milestones.push({ title: 'Pick one daily task to always AI-assist', desc: 'Morning email triage, meeting summaries, draft replies — whichever you do most. Do it with AI for 20 straight working days.' });
+  if (goals.includes('email')) d30.milestones.push({ title: 'Build one reusable email template', desc: 'Customise the "Draft a client email" playbook to your actual patterns. You\'ll reuse it 50x this quarter.' });
+  else d30.milestones.push({ title: 'Save one prompt you\'ll reuse weekly', desc: 'Take a playbook template and customise it to your actual role. Pin it somewhere you\'ll find again.' });
+  d30.milestones.push({ title: 'Tell one colleague what\'s working', desc: 'Teaching it out loud cements the habit and starts the culture shift in your team.' });
+
+  // 90-day
+  const d90 = {
+    theme: 'Fluency — AI becomes a natural first step, not a last resort.',
+    tagline: 'By 90 days, reaching for AI should feel as automatic as opening Google.',
+    milestones: []
+  };
+  d90.milestones.push({ title: 'Complete Tracks III, IV, and V', desc: 'Tools, Verify, Safety. These are the difference between someone who dabbles and someone who\'s trusted with AI on real work.' });
+  d90.milestones.push({ title: 'Build three personal prompt templates', desc: 'One for your most-repeated writing task. One for research. One for reviewing output from others. Save them in a note.' });
+  d90.milestones.push({ title: 'Install the 30-second verification habit', desc: 'Never send AI-assisted work to clients or leadership without the quick scan for hallucinations. Make it automatic.' });
+  d90.milestones.push({ title: 'Identify one cross-task workflow', desc: 'Move from "I use AI for writing" to "my research → draft → edit is one flow." This is the step most people never take.' });
+
+  // 365-day
+  const d365 = {
+    theme: 'Leverage — AI is woven into how you work, quietly.',
+    tagline: 'A year from now, AI is part of how you think — not something you stop and "use."',
+    milestones: []
+  };
+  d365.milestones.push({ title: 'Complete Track VI — Workflows', desc: 'The four playbooks become muscle memory. Each one saves multiple hours a week compounded.' });
+  d365.milestones.push({ title: 'Bring one AI-enabled workflow to your team', desc: 'Meeting summaries, research briefings, or client drafts. Leaders who teach AI responsibly become more valuable, not less.' });
+  d365.milestones.push({ title: 'Know your company\'s AI policy cold', desc: 'The professionals who get the most from AI are also the ones who know where the lines are. Be that person.' });
+  d365.milestones.push({ title: 'Evaluate the next-level tools', desc: 'AI agents, automation platforms, industry-specific models. By now you\'ll know which are real and which are noise.' });
+  d365.milestones.push({ title: 'Teach one person what you\'ve learned', desc: 'The people who bring AI to their organisations responsibly become the ones who shape how it\'s used. That\'s you.' });
+
+  return { d30, d90, d365 };
+}
+
+function buildClosing(stage, name, goals) {
+  const prefix = name ? `${escapeHtml(name)}, ` : '';
+  const messages = {
+    Curious: `${prefix}you\'re at the smartest possible starting point — aware of what you don\'t know, and willing to build it on purpose. Everyone you admire who\'s good at AI was exactly where you are.`,
+    Explorer: `${prefix}you\'ve tried it. That counts. The gap between dabbling and fluency is smaller than it feels — it\'s mostly habit, and habit is what this dashboard is built to help with.`,
+    Operator: `${prefix}you\'re already using AI. You\'re here for the part most people skip — verification, workflows, and the judgment that makes AI work trustworthy in front of clients and leaders.`,
+    Amplifier: `${prefix}you\'re past the basics. Your edge now isn\'t using AI — it\'s using it responsibly, quickly, and repeatably. That\'s what Tracks IV, V, and VI are for.`
+  };
+  return messages[stage];
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════════════════
+function showDashboard() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-dashboard').classList.add('active');
+  document.getElementById('progress-wrap').classList.remove('visible');
+  STORE.set('state', 'dashboard');
+  renderDashboard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function beaconProgress(panelId) {
+  const panel = PANELS[panelId];
+  if (!panel) return 0;
+  const total = panel.modules.length;
+  const done = panel.modules.filter(m => completed[m.id]).length;
+  return Math.round((done / total) * 100);
+}
+
+function overallStats() {
+  let totalM = 0, doneM = 0;
+  Object.values(PANELS).forEach(p => {
+    totalM += p.modules.length;
+    doneM += p.modules.filter(m => completed[m.id]).length;
+  });
+  return { totalM, doneM };
+}
+
+function nextModule() {
+  // Find first incomplete module, respecting panel order
+  for (const b of BEACONS) {
+    const panel = PANELS[b.id];
+    if (!panel) continue;
+    for (const m of panel.modules) {
+      if (!completed[m.id]) return { panelId: b.id, panelLabel: b.label, module: m };
+    }
+  }
+  return null;
+}
+
+function renderDashboard() {
+  const stage = detectStage(answers);
+  const meta = STAGE_META[stage];
+  const name = answers.q_name || 'there';
+  const stats = overallStats();
+  const nxt = nextModule();
+
+  // Welcome strip
+  const welcomeStrip = `
+    <div class="dash-welcome">
+      <div class="dash-welcome-left">
+        <div class="dw-eyebrow">Welcome back</div>
+        <h1>Hello <em>${escapeHtml(name)}</em>.</h1>
+        <div class="dw-next">
+          ${nxt
+            ? `Today\'s next step: <strong>${escapeHtml(nxt.module.title)}</strong> — in the <strong>${nxt.panelLabel}</strong> track. ${stats.doneM} of ${stats.totalM} modules complete.`
+            : `You\'ve completed every module. Keep the prompts close and use them daily — that\'s where the real learning lives.`}
+        </div>
+      </div>
+      <div class="dash-stage-chip">Stage · ${stage}</div>
+    </div>`;
+
+  // Daily insight
+  const insight = `
+    <div class="daily-insight">
+      <div class="di-icon">“</div>
+      <div class="di-content">
+        <div class="di-label">Today\'s AI insight</div>
+        <div class="di-text">${todaysInsight()}</div>
+      </div>
+    </div>`;
+
+  // Beacons
+  const beaconsHtml = `
+    <div class="section-head">
+      <div class="section-head-title"><strong>A</strong>&nbsp;&nbsp;Your six tracks</div>
+      <div class="section-head-note">Start anywhere · your progress saves automatically</div>
+    </div>
+    <div class="beacons">
+      ${BEACONS.map((b, i) => {
+        const pct = beaconProgress(b.id);
+        const isCurrent = nxt && nxt.panelId === b.id;
+        return `
+        <div class="beacon${isCurrent ? ' current' : ''}" style="--beacon-color: ${b.color};" onclick="openPanel('${b.id}')">
+          <div class="beacon-icon" style="color: ${b.color};">${b.icon}</div>
+          <div class="beacon-title">${b.label}</div>
+          <div class="beacon-progress-wrap"><div class="beacon-progress-bar" style="width: ${pct}%; background: ${b.color};"></div></div>
+          <div class="beacon-pct">${pct}%</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+  // Tabs
+  const tabsHtml = `
+    <div class="section-head" style="margin-top:16px">
+      <div class="section-head-title"><strong>B</strong>&nbsp;&nbsp;Curriculum</div>
+      <div class="section-head-note">Each module: 3–7 minutes · copy-paste template at the end</div>
+    </div>
+    <div class="panel-tabs">
+      ${BEACONS.map((b, i) => `
+        <button class="ptab${activePanel === b.id ? ' active' : ''}" onclick="openPanel('${b.id}')">
+          <span class="ptab-num">${b.icon}</span>${b.label}
+        </button>`).join('')}
+    </div>
+    <div id="panel-host">${renderPanel(activePanel)}</div>`;
+
+  document.getElementById('dashboard-content').innerHTML = welcomeStrip + insight + beaconsHtml + tabsHtml;
+}
+
+function openPanel(id) {
+  activePanel = id;
+  renderDashboard();
+  // Scroll to curriculum if from beacon click
+  setTimeout(() => {
+    const el = document.querySelector('.panel-tabs');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+}
+
+function renderPanel(id) {
+  const p = PANELS[id];
+  if (!p) return '';
+  const hero = `
+    <div class="panel-hero">
+      <div class="panel-hero-label">${p.hero.label}</div>
+      <h2>${p.hero.title}</h2>
+      <p>${p.hero.body}</p>
+    </div>`;
+
+  const modulesHtml = `
+    <div class="modules">
+      ${p.modules.map((m, i) => {
+        const isOpen = false;
+        const isDone = !!completed[m.id];
+        return `
+        <div class="mod${isOpen ? ' is-open' : ''}" id="mod-${m.id}">
+          <div class="mod-head" onclick="toggleModule('${m.id}')">
+            <div class="mod-num">${String(i + 1).padStart(2, '0')}</div>
+            <div class="mod-title-wrap">
+              <div class="mod-title">${m.title}</div>
+              <div class="mod-meta">
+                <span class="mod-tag">${m.tag}</span>
+                ${m.minutes} min read
+              </div>
+            </div>
+            <div class="mod-status ${isDone ? 'done' : ''}">${isDone ? 'Complete' : 'Open'}</div>
+            <div class="mod-chevron">▼</div>
+          </div>
+          <div class="mod-body">
+            ${renderModuleBody(m)}
+            <div class="mod-footer">
+              <div style="font-size:11.5px;color:var(--muted);letter-spacing:0.02em;">
+                ${isDone ? 'You\'ve marked this complete.' : 'When you\'re done, mark it complete — it updates your track progress.'}
+              </div>
+              <button class="mark-complete-btn ${isDone ? 'done' : ''}" id="mc-${m.id}" onclick="markComplete('${m.id}')" ${isDone ? 'disabled' : ''}>
+                ${isDone ? 'Complete' : 'Mark complete'}
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+  return hero + modulesHtml;
+}
+
+function renderModuleBody(m) {
+  let html = `
+    <div class="mod-section">
+      <div class="mod-section-label">Lesson goal</div>
+      <div class="mod-goal">${m.goal}</div>
+    </div>
+    <div class="mod-section">
+      <div class="mod-section-label">The idea</div>
+      <p>${m.explanation}</p>
+    </div>`;
+
+  // Weak vs strong if both present
+  if (m.weak && m.strong) {
+    html += `
+    <div class="mod-section">
+      <div class="mod-section-label">Weak vs. strong</div>
+      <div class="example-compare">
+        <div class="ex ex-weak">
+          <div class="ex-label">Weak prompt</div>
+          <div class="ex-text">${m.weak}</div>
+        </div>
+        <div class="ex ex-strong">
+          <div class="ex-label">Strong prompt</div>
+          <div class="ex-text">${m.strong}</div>
+        </div>
+      </div>
+      ${m.why ? `<p style="margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic;">${m.why}</p>` : ''}
+    </div>`;
+  }
+
+  // Example (if no weak/strong)
+  if (m.example && !(m.weak && m.strong)) {
+    html += `
+    <div class="mod-section">
+      <div class="mod-section-label">Example</div>
+      <p>${m.example}</p>
+    </div>`;
+  }
+
+  // Good/bad lists
+  if (m.good || m.bad) {
+    html += `
+    <div class="mod-section">
+      <div class="mod-section-label">What this means in practice</div>
+      <div class="example-compare">
+        ${m.good ? `<div class="ex ex-strong"><div class="ex-label">Use AI for</div><div style="font-size:13px;line-height:1.65;color:var(--ink-soft);">${m.good}</div></div>` : ''}
+        ${m.bad ? `<div class="ex ex-weak"><div class="ex-label">Don\'t trust AI for</div><div style="font-size:13px;line-height:1.65;color:var(--ink-soft);">${m.bad}</div></div>` : ''}
+      </div>
+    </div>`;
+  }
+
+  // Tool cards (for tools_1)
+  if (m.toolCards) {
+    html += `
+    <div class="mod-section">
+      <div class="mod-section-label">The four main tools</div>
+      <div class="tool-grid">
+        ${m.toolCards.map(t => `
+          <div class="tool-card">
+            <div class="tool-stripe" style="background:${t.stripe}"></div>
+            <div class="tool-body">
+              <div class="tool-head">
+                <div><div class="tool-name">${t.name}</div><div class="tool-maker">${t.maker}</div></div>
+                <div class="tool-badge" style="color:${t.badgeColor};border-color:${t.badgeColor};background:${t.badgeColor}15;">${t.badge}</div>
+              </div>
+              <div class="tool-desc">${t.desc}</div>
+              <div class="tool-use"><strong>Use when</strong>${t.useFor}</div>
+              <a class="tool-link" href="${t.url}" target="_blank" rel="noopener">Open ${t.name} →</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  }
+
+  // Template
+  if (m.template) {
+    const safeTemplate = escapeHtml(m.template);
+    html += `
+    <div class="mod-section">
+      <div class="mod-section-label">Your reusable prompt</div>
+      <div class="prompt-template">
+        <button class="copy-btn" onclick="copyPrompt(this, '${m.id}')">Copy</button>${safeTemplate.replace(/\[([^\]]+)\]/g, '<span class="fill">[$1]</span>')}
+      </div>
+      <p style="margin-top:10px;font-size:12.5px;color:var(--muted);font-style:italic;">Copy this, fill in the bracketed parts with your own context, paste into any AI tool.</p>
+    </div>`;
+  }
+
+  // Takeaway
+  if (m.takeaway) {
+    html += `
+    <div class="takeaway">
+      <div class="takeaway-label">Key takeaway</div>
+      <div class="takeaway-text">${m.takeaway}</div>
+    </div>`;
+  }
+
+  return html;
+}
+
+function toggleModule(id) {
+  const el = document.getElementById('mod-' + id);
+  if (!el) return;
+  el.classList.toggle('is-open');
+  if (el.classList.contains('is-open')) {
+    setTimeout(() => { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+  }
+}
+
+function markComplete(id) {
+  if (completed[id]) return;
+  completed[id] = Date.now();
+  STORE.set('completed', completed);
+  renderDashboard();
+  toast('Module complete · progress saved');
+}
+
+// Find the module\'s template in a map lookup
+const TEMPLATE_MAP = {};
+Object.values(PANELS).forEach(p => p.modules.forEach(m => { if (m.template) TEMPLATE_MAP[m.id] = m.template; }));
+
+function copyPrompt(btn, modId) {
+  const text = TEMPLATE_MAP[modId];
+  if (!text) return;
+  try {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+    }).catch(() => fallbackCopy(text, btn));
+  } catch (e) {
+    fallbackCopy(text, btn);
+  }
+}
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); btn.textContent = 'Copied'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════════════════
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function escapeAttr(s) { return escapeHtml(s); }
+
+// ═══════════════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
